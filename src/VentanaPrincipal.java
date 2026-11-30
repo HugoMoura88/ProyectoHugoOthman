@@ -1,3 +1,12 @@
+
+import es.izquierdofp.tourneymanager.datos.EquipoDAO;
+import es.izquierdofp.tourneymanager.datos.EstadisticasDAO;
+import es.izquierdofp.tourneymanager.datos.InscripcionDAO;
+import es.izquierdofp.tourneymanager.datos.JuegoDAO;
+import es.izquierdofp.tourneymanager.datos.JugadorDAO;
+import es.izquierdofp.tourneymanager.datos.RolDAO;
+import es.izquierdofp.tourneymanager.datos.TorneoDAO;
+import es.izquierdofp.tourneymanager.ui.TorneoATableModel;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -8,6 +17,15 @@
  * @author 2DAM
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
+    private EquipoDAO equipoDAO = new EquipoDAO();
+    private TorneoDAO torneoDAO = new TorneoDAO();
+    private InscripcionDAO inscripcionDAO = new InscripcionDAO();
+    private JugadorDAO jugadorDAO = new JugadorDAO();
+    private JuegoDAO juegoDAO = new JuegoDAO();
+    private RolDAO rolDAO = new RolDAO();
+    private EstadisticasDAO estadisticasDAO = new EstadisticasDAO();
+
+    private TorneoATableModel equipoModel = new TorneoATableModel();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
@@ -345,7 +363,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+    
+    private void configurarVentana() {
+        tblEquipos.setModel(equipoModel);
+    }
+    
     private void bscEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bscEquiposActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_bscEquiposActionPerformed
