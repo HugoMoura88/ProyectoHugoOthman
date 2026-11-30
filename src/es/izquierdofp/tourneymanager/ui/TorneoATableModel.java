@@ -1,0 +1,58 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package es.izquierdofp.tourneymanager.ui;
+
+import es.izquierdofp.tourneymanager.modelo.Equipo;
+import es.izquierdofp.tourneymanager.modelo.Torneo;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.swing.table.AbstractTableModel;
+
+/**
+ *
+ * @author 2DAM
+ */
+public class TorneoATableModel extends AbstractTableModel {
+        private String[] Columnas = {"Nombre", "Juego", "Fecha", "Premio", "Online"};
+        private List<Torneo> datos = new ArrayList<>();
+        private Map<Integer, String> nombresJuegos = new HashMap<>();
+        
+        public void setDatos(List<Torneo> datos, Map<Integer, String> nombresJuegos) {
+        this.datos = new ArrayList<>();
+        this.nombresJuegos = new HashMap<>();
+        fireTableDataChanged();
+        }
+    @Override
+    public int getRowCount() {
+        return datos.size();
+    }
+
+    @Override
+    public int getColumnCount() {
+       return Columnas.length;
+    }
+    public String getColumnNombre(int column) { 
+        return Columnas[column]; 
+    }
+   
+    @Override
+    public Object getValueAt(int rowIndex, int columnIndex) {
+        Torneo t = datos.get(rowIndex);
+        return switch (columnIndex) {
+            case 0 -> t.getNombre();
+            case 1 -> nombresJuegos.getOrDefault(t.getJuegoId(), " - ");
+            case 2 -> t.getFecha();
+            case 3 -> t.getPremio();
+            case 4 -> t.isOnline();
+            default -> null;
+        };
+    }
+        
+        
+        
+    
+}
