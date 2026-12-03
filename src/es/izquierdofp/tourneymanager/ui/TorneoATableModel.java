@@ -22,8 +22,8 @@ public class TorneoATableModel extends AbstractTableModel {
         private Map<Integer, String> nombresJuegos = new HashMap<>();
         
         public void setDatos(List<Torneo> datos, Map<Integer, String> nombresJuegos) {
-        this.datos = new ArrayList<>();
-        this.nombresJuegos = new HashMap<>();
+        this.datos = datos;
+this.nombresJuegos = nombresJuegos;
         fireTableDataChanged();
         }
     @Override
@@ -35,7 +35,7 @@ public class TorneoATableModel extends AbstractTableModel {
     public int getColumnCount() {
        return Columnas.length;
     }
-    public String getColumnNombre(int column) { 
+    public String getColumnName(int column) { 
         return Columnas[column]; 
     }
    

@@ -1,4 +1,5 @@
 
+import es.izquierdofp.tourneymanager.datos.DatabaseManager;
 import es.izquierdofp.tourneymanager.datos.EquipoDAO;
 import es.izquierdofp.tourneymanager.datos.EstadisticasDAO;
 import es.izquierdofp.tourneymanager.datos.InscripcionDAO;
@@ -6,7 +7,9 @@ import es.izquierdofp.tourneymanager.datos.JuegoDAO;
 import es.izquierdofp.tourneymanager.datos.JugadorDAO;
 import es.izquierdofp.tourneymanager.datos.RolDAO;
 import es.izquierdofp.tourneymanager.datos.TorneoDAO;
+import es.izquierdofp.tourneymanager.modelo.Juego;
 import es.izquierdofp.tourneymanager.ui.TorneoATableModel;
+import java.util.HashMap;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -33,7 +36,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      * Creates new form VentanaPrincipal
      */
     public VentanaPrincipal() {
-        initComponents();
+       DatabaseManager.inicializar();
+    initComponents();
+    configurarVentana();
     }
 
     /**
@@ -366,7 +371,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
     
     private void configurarVentana() {
-        tblEquipos.setModel(equipoModel);
+            tblTorneos.setModel(equipoModel);
+
+    HashMap<Integer, String> nombresJuegos = new HashMap<>();
+
+    for (Juego juego : juegoDAO.listar()) {
+        nombresJuegos.put(juego.getId(), juego.getNombre());
+    }
+
+    equipoModel.setDatos(torneoDAO.listar(), nombresJuegos);
     }
     
     private void bscEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bscEquiposActionPerformed
