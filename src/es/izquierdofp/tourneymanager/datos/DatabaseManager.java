@@ -220,6 +220,53 @@ if (cantidadInscripcion == 0) {
         (6, 6, NULL),
         (7, 6, NULL)
         """);
+    
+}
+ResultSet resultadoJugador = st.executeQuery("SELECT COUNT(*) FROM jugador");
+
+int cantidadJugador = 0;
+
+if (resultadoJugador.next()) {
+    cantidadJugador = resultadoJugador.getInt(1);
+}
+
+resultadoJugador.close();
+
+if (cantidadJugador == 0) {
+    st.executeUpdate("""
+        INSERT INTO jugador (equipo_id, rol_id, nick, nombre, edad) VALUES
+        (1, 1, 'Shadow', 'Adrian', 22),
+        (1, 2, 'Ghost', 'Hugo', 21),
+        (1, 3, 'Fire', 'Pablo', 19),
+
+        (2, 1, 'Wolf', 'David', 24),
+        (2, 2, 'Hunter', 'Mario', 23),
+        (2, 3, 'Storm', 'Lucas', 20),
+
+        (3, 1, 'Titan', 'Carlos', 25),
+        (3, 2, 'Flash', 'Daniel', 22),
+        (3, 3, 'Dark', 'Javier', 19),
+
+        (4, 1, 'Dragon', 'Alejandro', 24),
+        (4, 2, 'Ice', 'Marcos', 21),
+        (4, 3, 'Thunder', 'Sergio', 20),
+
+        (5, 1, 'King', 'Manuel', 26),
+        (5, 2, 'Snake', 'Antonio', 23),
+        (5, 3, 'Ninja', 'Alberto', 18),
+
+        (6, 1, 'Eagle', 'Miguel', 25),
+        (6, 2, 'Rock', 'Diego', 22),
+        (6, 3, 'Blade', 'Jorge', 20),
+
+        (7, 1, 'Phoenix', 'Ruben', 24),
+        (7, 2, 'Flame', 'Ivan', 21),
+        (7, 3, 'Laser', 'Oscar', 19),
+
+        (8, 1, 'Lion', 'Victor', 23),
+        (8, 2, 'Tiger', 'Raul', 22),
+        (8, 3, 'Panther', 'Pedro', 20)
+        """);
 }
             System.out.println("Base de datos creada correctamente");
 
