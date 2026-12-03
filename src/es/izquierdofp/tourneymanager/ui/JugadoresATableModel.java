@@ -5,6 +5,7 @@
 package es.izquierdofp.tourneymanager.ui;
 
 import es.izquierdofp.tourneymanager.modelo.Equipo;
+import es.izquierdofp.tourneymanager.modelo.Jugador;
 import es.izquierdofp.tourneymanager.modelo.Torneo;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,14 +17,14 @@ import javax.swing.table.AbstractTableModel;
  *
  * @author 2DAM
  */
+
 public class JugadoresATableModel extends AbstractTableModel {
-        private String[] Columnas = {"Nombre", "Juego", "Fecha", "Premio", "Online"};
-        private List<Torneo> datos = new ArrayList<>();
-        private Map<Integer, String> nombresJuegos = new HashMap<>();
-        
+        private String[] Columnas = {"Nick", "Nombre", "Rol", "Edad"};
+        private List<Jugador> datos = new ArrayList<>();
+        private Map<Integer, String> nombresRol = new HashMap<>();
         public void setDatos(List<Torneo> datos, Map<Integer, String> nombresJuegos) {
         this.datos = new ArrayList<>();
-        this.nombresJuegos = new HashMap<>();
+        this.nombresRol = nombresRol;
         fireTableDataChanged();
         }
     @Override
@@ -41,13 +42,12 @@ public class JugadoresATableModel extends AbstractTableModel {
    
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        Torneo t = datos.get(rowIndex);
+        Jugador j = datos.get(rowIndex);
         return switch (columnIndex) {
-            case 0 -> t.getNombre();
-            case 1 -> nombresJuegos.getOrDefault(t.getJuegoId(), " - ");
-            case 2 -> t.getFecha();
-            case 3 -> t.getPremio();
-            case 4 -> t.isOnline();
+            case 0 -> j.getNick();
+            case 1 -> j.getNombre();
+            case 2 -> nombresRol.getOrDefault(j.getRolId(), " - ");
+            case 3 -> j.getEdad();
             default -> null;
         };
     }
