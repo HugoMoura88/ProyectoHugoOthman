@@ -19,6 +19,7 @@ import javax.swing.table.AbstractTableModel;
  */
 
 public class JugadoresATableModel extends AbstractTableModel {
+    
         private String[] Columnas = {"Nick", "Nombre", "Rol", "Edad"};
         private List<Jugador> datos = new ArrayList<>();
         private Map<Integer, String> nombresRol = new HashMap<>();
@@ -36,7 +37,7 @@ public class JugadoresATableModel extends AbstractTableModel {
     public int getColumnCount() {
        return Columnas.length;
     }
-    public String getColumnNombre(int column) { 
+    public String getColumnName(int column) { 
         return Columnas[column]; 
     }
    

@@ -19,7 +19,7 @@ import javax.swing.table.AbstractTableModel;
  */
 
 public class EquiposATableModel extends AbstractTableModel {
-        private String[] Columnas = {"Nombre", "Ciudad", "Fundacion"};
+        private String[] Columnas = {"ID","Nombre", "Ciudad", "Fundacion"};
         private List<Equipo> datos = new ArrayList<>();
         public void setDatos(List<Equipo> datos) {
         this.datos = datos;
@@ -34,7 +34,8 @@ public class EquiposATableModel extends AbstractTableModel {
     public int getColumnCount() {
        return Columnas.length;
     }
-    public String getColumnNombre(int column) { 
+    
+    public String getColumnName(int column) { 
         return Columnas[column]; 
     }
    
@@ -42,9 +43,10 @@ public class EquiposATableModel extends AbstractTableModel {
     public Object getValueAt(int rowIndex, int columnIndex) {
         Equipo e = datos.get(rowIndex);
         return switch (columnIndex) {
-            case 0 -> e.getNombre();
-            case 1 -> e.getCiudad();
-            case 2 -> e.getFundacion();
+            case 0 -> e.getId();
+            case 1 -> e.getNombre();
+            case 2 -> e.getCiudad();
+            case 3 -> e.getFundacion();
             default -> null;
         };
     }

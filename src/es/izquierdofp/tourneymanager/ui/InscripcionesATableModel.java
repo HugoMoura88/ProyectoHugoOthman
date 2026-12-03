@@ -20,7 +20,7 @@ import javax.swing.table.AbstractTableModel;
  */
 
 public class InscripcionesATableModel extends AbstractTableModel {
-        private String[] Columnas = {"Equipo", "Torneo", "Posición"};
+        private String[] Columnas = {"ID","Equipo", "Torneo", "Posición"};
         private List<Inscripcion> datos = new ArrayList<>();
         private Map<Integer, String> nombresEquipos = new HashMap<>();
         private Map<Integer, String> nombresTorneos = new HashMap<>();
@@ -39,7 +39,7 @@ public class InscripcionesATableModel extends AbstractTableModel {
     public int getColumnCount() {
        return Columnas.length;
     }
-    public String getColumnNombre(int column) { 
+    public String getColumnName(int column) { 
         return Columnas[column]; 
     }
    
@@ -47,9 +47,10 @@ public class InscripcionesATableModel extends AbstractTableModel {
     public Object getValueAt(int rowIndex, int columnIndex) {
         Inscripcion i = datos.get(rowIndex);
         return switch (columnIndex) {
-            case 0 -> nombresEquipos.getOrDefault(i.getEquipoId(), " - ");
-            case 1 -> nombresTorneos.getOrDefault(i.getTorneoId(), " - ");
-            case 2 -> i.getPosicion();
+            case 0 -> i.getId();
+            case 1 -> nombresEquipos.getOrDefault(i.getEquipoId(), " - ");
+            case 2 -> nombresTorneos.getOrDefault(i.getTorneoId(), " - ");
+            case 3 -> i.getPosicion();
             default -> null;
         };
     }

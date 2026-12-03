@@ -17,7 +17,7 @@ import javax.swing.table.AbstractTableModel;
  * @author 2DAM
  */
 public class TorneoATableModel extends AbstractTableModel {
-        private String[] Columnas = {"Nombre", "Juego", "Fecha", "Premio", "Online"};
+        private String[] Columnas = {"ID","Nombre", "Juego", "Fecha", "Premio", "Online"};
         private List<Torneo> datos = new ArrayList<>();
         private Map<Integer, String> nombresJuegos = new HashMap<>();
         public void setDatos(List<Torneo> datos, Map<Integer, String> nombresJuegos) {
@@ -42,11 +42,12 @@ public class TorneoATableModel extends AbstractTableModel {
     public Object getValueAt(int rowIndex, int columnIndex) {
         Torneo t = datos.get(rowIndex);
         return switch (columnIndex) {
-            case 0 -> t.getNombre();
-            case 1 -> nombresJuegos.getOrDefault(t.getJuegoId(), " - ");
-            case 2 -> t.getFecha();
-            case 3 -> t.getPremio();
-            case 4 -> t.isOnline();
+            case 0 -> t.getId();
+            case 1 -> t.getNombre();
+            case 2 -> nombresJuegos.getOrDefault(t.getJuegoId(), " - ");
+            case 3 -> t.getFecha();
+            case 4 -> t.getPremio();
+            case 5 -> t.isOnline();
             default -> null;
         };
     }
