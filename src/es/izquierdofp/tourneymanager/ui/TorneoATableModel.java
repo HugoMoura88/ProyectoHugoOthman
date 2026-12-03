@@ -20,10 +20,9 @@ public class TorneoATableModel extends AbstractTableModel {
         private String[] Columnas = {"Nombre", "Juego", "Fecha", "Premio", "Online"};
         private List<Torneo> datos = new ArrayList<>();
         private Map<Integer, String> nombresJuegos = new HashMap<>();
-        
         public void setDatos(List<Torneo> datos, Map<Integer, String> nombresJuegos) {
         this.datos = datos;
-this.nombresJuegos = nombresJuegos;
+        this.nombresJuegos = nombresJuegos;
         fireTableDataChanged();
         }
     @Override

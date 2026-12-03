@@ -9,6 +9,9 @@ import es.izquierdofp.tourneymanager.datos.RolDAO;
 import es.izquierdofp.tourneymanager.datos.TorneoDAO;
 import es.izquierdofp.tourneymanager.modelo.Juego;
 import es.izquierdofp.tourneymanager.ui.TorneoATableModel;
+import es.izquierdofp.tourneymanager.ui.EquiposATableModel;
+import es.izquierdofp.tourneymanager.ui.JugadoresATableModel;
+import es.izquierdofp.tourneymanager.ui.InscripcionesATableModel;
 import java.util.HashMap;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -28,7 +31,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private RolDAO rolDAO = new RolDAO();
     private EstadisticasDAO estadisticasDAO = new EstadisticasDAO();
 
-    private TorneoATableModel equipoModel = new TorneoATableModel();
+    private TorneoATableModel torneoModel = new TorneoATableModel();
+    private EquiposATableModel equipoModel = new EquiposATableModel();
+    private JugadoresATableModel jugadormodel = new JugadoresATableModel();
+    private InscripcionesATableModel inscripcionModel = new InscripcionesATableModel();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
@@ -115,7 +121,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         TablasEquiposJugadores.setTopComponent(PanelEquipos);
 
         PanelJugadores.setBackground(new java.awt.Color(45, 47, 48));
-        PanelJugadores.setForeground(new java.awt.Color(0, 0, 0));
+        PanelJugadores.setForeground(new java.awt.Color(45, 47, 48));
 
         tblJugadores.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -169,10 +175,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(PanelJugadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnQuitar, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAñadir, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(PanelJugadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnAñadir, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(PanelJugadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnQuitar, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(73, 73, 73))
         );
 
@@ -370,15 +377,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
     
     private void configurarVentana() {
-            tblTorneos.setModel(equipoModel);
+            tblTorneos.setModel(torneoModel);
+            tblEquipos.setModel(equipoModel);
 
+            
+            
     HashMap<Integer, String> nombresJuegos = new HashMap<>();
 
     for (Juego juego : juegoDAO.listar()) {
         nombresJuegos.put(juego.getId(), juego.getNombre());
     }
-
-    equipoModel.setDatos(torneoDAO.listar(), nombresJuegos);
+    
+    equipoModel.setDatos(equipoDAO.listar());
+    torneoModel.setDatos(torneoDAO.listar(), nombresJuegos);
     }
     
     private void bscEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bscEquiposActionPerformed
