@@ -188,7 +188,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         TablasEquiposJugadores.setRightComponent(PanelJugadores);
 
-        jLabel1.setText("Buscar:");
+        jLabel1.setText("Buscar por nombre:");
 
         bscEquipos.addActionListener(this::bscEquiposActionPerformed);
 
@@ -197,10 +197,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         PanelBusquedaLayout.setHorizontalGroup(
             PanelBusquedaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelBusquedaLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(bscEquipos, javax.swing.GroupLayout.PREFERRED_SIZE, 716, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(41, 41, 41)
+                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(bscEquipos, javax.swing.GroupLayout.PREFERRED_SIZE, 640, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(39, 39, 39))
         );
         PanelBusquedaLayout.setVerticalGroup(
@@ -414,6 +414,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             jugadormodel.setDatos(new ArrayList<>(), nombresRol);
         }
     });
+    buscadores();
     }
     
     private void bscEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bscEquiposActionPerformed
@@ -464,6 +465,40 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal().setVisible(true));
     }
+    
+    private void buscadores() {
+        bscEquipos.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+        private void filtrarEquipo() {
+            String texto = bscEquipos.getText().trim();
+            if (texto.isEmpty()) {
+                equipoModel.setDatos(equipoDAO.listar());
+            } else {
+                equipoModel.setDatos(equipoDAO.buscar(texto));
+            }
+        }
+        bsc.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+        private void filtrarEquipo() {
+            String texto = bscEquipos.getText().trim();
+            if (texto.isEmpty()) {
+                equipoModel.setDatos(equipoDAO.listar());
+            } else {
+                equipoModel.setDatos(equipoDAO.buscar(texto));
+            }
+        }
+        bscEquipos.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+        private void filtrarEquipo() {
+            String texto = bscEquipos.getText().trim();
+            if (texto.isEmpty()) {
+                equipoModel.setDatos(equipoDAO.listar());
+            } else {
+                equipoModel.setDatos(equipoDAO.buscar(texto));
+            }
+        }
+        @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { filtrarEquipo(); }
+        @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { filtrarEquipo(); }
+        @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { filtrarEquipo(); }
+    });
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel JPEquipos;
