@@ -1,9 +1,12 @@
 
+import es.izquierdofp.tourneymanager.datos.EquipoDAO;
+import es.izquierdofp.tourneymanager.modelo.Equipo;
 import java.io.File;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.ImageIcon;
 import java.awt.Image;
+import javax.swing.JOptionPane;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
@@ -43,7 +46,7 @@ public class DialogoEquipo extends javax.swing.JDialog {
         jLabel4 = new javax.swing.JLabel();
         logo = new javax.swing.JLabel();
         botonImagen = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        botonGuardar = new javax.swing.JButton();
         botonCancelar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -67,8 +70,8 @@ public class DialogoEquipo extends javax.swing.JDialog {
         botonImagen.setText("Seleccionar Imagen");
         botonImagen.addActionListener(this::botonImagenActionPerformed);
 
-        jButton2.setText("Guardar");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        botonGuardar.setText("Guardar");
+        botonGuardar.addActionListener(this::botonGuardarActionPerformed);
 
         botonCancelar.setText("Cancelar");
         botonCancelar.addActionListener(this::botonCancelarActionPerformed);
@@ -92,7 +95,7 @@ public class DialogoEquipo extends javax.swing.JDialog {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(12, 12, 12)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButton2)
+                            .addComponent(botonGuardar)
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel2)
@@ -131,7 +134,7 @@ public class DialogoEquipo extends javax.swing.JDialog {
                 .addComponent(botonImagen)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2)
+                    .addComponent(botonGuardar)
                     .addComponent(botonCancelar))
                 .addGap(22, 22, 22))
         );
@@ -164,9 +167,24 @@ public class DialogoEquipo extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_botonImagenActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void botonGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonGuardarActionPerformed
+       String nombre=txtNombre.getText().trim();
+       String ciudad=txtCiudad.getText().trim();
+       int fundacion=(int)spnFundacion.getValue();
+       
+        if (nombre.isEmpty() || ciudad.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Rellena el nombre y la ciudad !!");
+        }
+        
+        Equipo equipo=new Equipo();
+        equipo.setNombre(nombre);
+        equipo.setCiudad(ciudad);
+        equipo.setFundacion(fundacion);
+        equipo.setLogo(rutaLogo);
+        
+        EquipoDAO guardarEquipo=new EquipoDAO();
+        int resultado=guardarEquipo.insertar(equipo);
+    }//GEN-LAST:event_botonGuardarActionPerformed
 
     private void botonCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonCancelarActionPerformed
         dispose();
@@ -211,8 +229,8 @@ public class DialogoEquipo extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botonCancelar;
+    private javax.swing.JButton botonGuardar;
     private javax.swing.JButton botonImagen;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
