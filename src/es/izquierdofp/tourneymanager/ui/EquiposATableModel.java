@@ -21,8 +21,8 @@ import javax.swing.table.AbstractTableModel;
 public class EquiposATableModel extends AbstractTableModel {
         private String[] Columnas = {"Nombre", "Ciudad", "Fundacion"};
         private List<Equipo> datos = new ArrayList<>();
-        public void setDatos(List<Torneo> datos, Map<Integer, String> nombresJuegos) {
-        this.datos = new ArrayList<>();
+        public void setDatos(List<Equipo> datos) {
+        this.datos = datos;
         fireTableDataChanged();
         }
     @Override

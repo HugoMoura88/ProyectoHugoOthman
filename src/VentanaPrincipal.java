@@ -9,6 +9,9 @@ import es.izquierdofp.tourneymanager.datos.RolDAO;
 import es.izquierdofp.tourneymanager.datos.TorneoDAO;
 import es.izquierdofp.tourneymanager.modelo.Juego;
 import es.izquierdofp.tourneymanager.ui.TorneoATableModel;
+import es.izquierdofp.tourneymanager.ui.EquiposATableModel;
+import es.izquierdofp.tourneymanager.ui.JugadoresATableModel;
+import es.izquierdofp.tourneymanager.ui.InscripcionesATableModel;
 import java.util.HashMap;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -28,7 +31,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private RolDAO rolDAO = new RolDAO();
     private EstadisticasDAO estadisticasDAO = new EstadisticasDAO();
 
-    private TorneoATableModel equipoModel = new TorneoATableModel();
+    private TorneoATableModel torneoModel = new TorneoATableModel();
+    private EquiposATableModel equipoModel = new EquiposATableModel();
+    private JugadoresATableModel jugadormodel = new JugadoresATableModel();
+    private InscripcionesATableModel inscripcionModel = new InscripcionesATableModel();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
@@ -371,15 +377,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
     
     private void configurarVentana() {
-            tblTorneos.setModel(equipoModel);
+            tblTorneos.setModel(torneoModel);
+            tblEquipos.setModel(equipoModel);
 
+            
+            
     HashMap<Integer, String> nombresJuegos = new HashMap<>();
 
     for (Juego juego : juegoDAO.listar()) {
         nombresJuegos.put(juego.getId(), juego.getNombre());
     }
-
-    equipoModel.setDatos(torneoDAO.listar(), nombresJuegos);
+    
+    equipoModel.setDatos(equipoDAO.listar());
+    torneoModel.setDatos(torneoDAO.listar(), nombresJuegos);
     }
     
     private void bscEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bscEquiposActionPerformed
