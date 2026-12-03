@@ -1,3 +1,9 @@
+
+import java.io.File;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.ImageIcon;
+import java.awt.Image;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
@@ -8,7 +14,7 @@
  * @author 2DAM
  */
 public class DialogoEquipo extends javax.swing.JDialog {
-    
+    private String rutaLogo;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogoEquipo.class.getName());
 
     /**
@@ -139,8 +145,23 @@ public class DialogoEquipo extends javax.swing.JDialog {
 
     private void botonImagenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonImagenActionPerformed
         
-                
-                
+        JFileChooser elegir=new JFileChooser();
+        FileNameExtensionFilter tipo=new FileNameExtensionFilter("Imagenes","jpg", "jpeg", "png" );
+              
+        elegir.setFileFilter(tipo);
+                elegir.setAcceptAllFileFilterUsed(false);
+                int resultado=elegir.showOpenDialog(this);
+               if (resultado==JFileChooser.APPROVE_OPTION) {
+              File fichero=elegir.getSelectedFile();
+              rutaLogo=fichero.getAbsolutePath();
+              ImageIcon icono=new ImageIcon(rutaLogo);
+              Image imagen=icono.getImage().getScaledInstance(
+                      logo.getWidth(), 
+                      logo.getHeight(),
+                      Image.SCALE_SMOOTH);
+              logo.setText("");
+              logo.setIcon(new ImageIcon(imagen));
+        }
     }//GEN-LAST:event_botonImagenActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
