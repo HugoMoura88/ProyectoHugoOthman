@@ -7,7 +7,10 @@ import es.izquierdofp.tourneymanager.datos.JuegoDAO;
 import es.izquierdofp.tourneymanager.datos.JugadorDAO;
 import es.izquierdofp.tourneymanager.datos.RolDAO;
 import es.izquierdofp.tourneymanager.datos.TorneoDAO;
+import es.izquierdofp.tourneymanager.modelo.Equipo;
 import es.izquierdofp.tourneymanager.modelo.Juego;
+import es.izquierdofp.tourneymanager.modelo.Rol;
+import es.izquierdofp.tourneymanager.modelo.Torneo;
 import es.izquierdofp.tourneymanager.ui.TorneoATableModel;
 import es.izquierdofp.tourneymanager.ui.EquiposATableModel;
 import es.izquierdofp.tourneymanager.ui.JugadoresATableModel;
@@ -80,7 +83,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tblTorneos = new javax.swing.JTable();
         JPInscripcion = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        TablaInscripciones = new javax.swing.JTable();
+        tblInscripciones = new javax.swing.JTable();
         PanelBusqueda2 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
         bscInscripciones = new javax.swing.JTextField();
@@ -291,8 +294,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Torneos", JPTorneos);
 
-        TablaInscripciones.setAutoCreateRowSorter(true);
-        TablaInscripciones.setModel(new javax.swing.table.DefaultTableModel(
+        tblInscripciones.setAutoCreateRowSorter(true);
+        tblInscripciones.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -303,7 +306,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(TablaInscripciones);
+        jScrollPane1.setViewportView(tblInscripciones);
 
         jLabel6.setText("Buscar:");
 
@@ -379,17 +382,33 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void configurarVentana() {
             tblTorneos.setModel(torneoModel);
             tblEquipos.setModel(equipoModel);
+            tblJugadores.setModel(jugadormodel);
+            tblInscripciones.setModel(inscripcionModel);
 
             
-            
+    HashMap<Integer, String> nombresTorneos = new HashMap<>();
+    HashMap<Integer, String> nombresEquipos = new HashMap<>();
+    HashMap<Integer, String> nombresRol = new HashMap<>();
     HashMap<Integer, String> nombresJuegos = new HashMap<>();
 
     for (Juego juego : juegoDAO.listar()) {
         nombresJuegos.put(juego.getId(), juego.getNombre());
     }
+    for (Torneo t : torneoDAO.listar()) {
+        nombresTorneos.put(t.getId(), t.getNombre());
+    }
+    for (Equipo e : equipoDAO.listar()) {
+        nombresEquipos.put(e.getId(), e.getNombre());
+    }
+    for (Rol r : rolDAO.listar()) {
+        nombresJuegos.put(r.getId(), r.getNombre());
+    }
+    
     
     equipoModel.setDatos(equipoDAO.listar());
     torneoModel.setDatos(torneoDAO.listar(), nombresJuegos);
+    jugadormodel.setDatos(jugadorDAO.listar(), nombresRol);
+    inscripcionModel.setDatos(inscripcionDAO.listar(), nombresEquipos, nombresTorneos);
     }
     
     private void bscEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bscEquiposActionPerformed
@@ -450,7 +469,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel PanelBusqueda2;
     private javax.swing.JPanel PanelEquipos;
     private javax.swing.JPanel PanelJugadores;
-    private javax.swing.JTable TablaInscripciones;
     private javax.swing.JSplitPane TablasEquiposJugadores;
     private javax.swing.JTextField bscEquipos;
     private javax.swing.JTextField bscInscripciones;
@@ -469,6 +487,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable tblEquipos;
+    private javax.swing.JTable tblInscripciones;
     private javax.swing.JTable tblJugadores;
     private javax.swing.JTable tblTorneos;
     // End of variables declaration//GEN-END:variables

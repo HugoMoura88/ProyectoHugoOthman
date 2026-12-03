@@ -24,8 +24,8 @@ public class InscripcionesATableModel extends AbstractTableModel {
         private List<Inscripcion> datos = new ArrayList<>();
         private Map<Integer, String> nombresEquipos = new HashMap<>();
         private Map<Integer, String> nombresTorneos = new HashMap<>();
-        public void setDatos(List<Torneo> datos, Map<Integer, String> nombresEquipos,Map<Integer, String> nombresTorneos) {
-        this.datos = new ArrayList<>();
+        public void setDatos(List<Inscripcion> datos, Map<Integer, String> nombresEquipos,Map<Integer, String> nombresTorneos) {
+        this.datos = datos;
         this.nombresEquipos = nombresEquipos;
         this.nombresTorneos = nombresTorneos;
         fireTableDataChanged();
