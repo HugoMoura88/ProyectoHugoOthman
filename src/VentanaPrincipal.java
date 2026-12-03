@@ -402,7 +402,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     for (Rol r : rolDAO.listar()) {
         nombresJuegos.put(r.getId(), r.getNombre());
     }
-    
     equipoModel.setDatos(equipoDAO.listar());
     torneoModel.setDatos(torneoDAO.listar(), nombresJuegos);
     inscripcionModel.setDatos(inscripcionDAO.listar(), nombresEquipos, nombresTorneos);
@@ -412,7 +411,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             int idEquipo = (int) tblEquipos.getValueAt(fila, 0);
             jugadormodel.setDatos(jugadorDAO.listarPorEquipo(idEquipo), nombresRol);
         } else {
-            jugadormodel.setDatos(jugadorDAO.listar(), nombresRol);
+            jugadormodel.setDatos(new ArrayList<>(), nombresRol);
         }
     });
     }
