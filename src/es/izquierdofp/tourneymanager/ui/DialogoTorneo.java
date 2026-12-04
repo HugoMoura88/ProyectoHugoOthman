@@ -18,6 +18,25 @@ public class DialogoTorneo extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogoTorneo.class.getName());
 
+      private Torneo torneoActual;
+      public DialogoTorneo(java.awt.Frame parent, boolean modal, Torneo torneo) {
+        this(parent, modal);
+
+        torneoActual = torneo;
+
+        txtNombre.setText(torneo.getNombre());
+        txtFecha.setText(torneo.getFecha());
+        spinnerPremio.setValue(torneo.getPremio());
+        boxOnline.setSelected(torneo.isOnline());
+
+        for (int i = 0; i < comboJuego.getItemCount(); i++) {
+            if (comboJuego.getItemAt(i).getId() == torneo.getJuegoId()) {
+                comboJuego.setSelectedIndex(i);
+                break;
+            }
+        }
+    }
+
     private void cargarJuegos() {
 
     JuegoDAO juegoDAO = new JuegoDAO();
@@ -26,11 +45,15 @@ public class DialogoTorneo extends javax.swing.JDialog {
         comboJuego.addItem(juego);
     }
 }
+     
+    
     public DialogoTorneo(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         cargarJuegos();
     }
+ 
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -157,7 +180,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
     }//GEN-LAST:event_botonCancelarActionPerformed
 
     private void botonGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonGuardarActionPerformed
-          String nombre = txtNombre.getText().trim();
+         String nombre = txtNombre.getText().trim();
     Juego juego = (Juego) comboJuego.getSelectedItem();
     String fecha = txtFecha.getText().trim();
     double premio = (double) spinnerPremio.getValue();
@@ -175,7 +198,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
         return;
     }
 
-      Torneo torneo = new Torneo();
+    Torneo torneo = new Torneo();
     torneo.setNombre(nombre);
     torneo.setJuegoId(juego.getId());
     torneo.setFecha(fecha);
@@ -184,13 +207,29 @@ public class DialogoTorneo extends javax.swing.JDialog {
 
     TorneoDAO guardarTorneo = new TorneoDAO();
 
-    int resultado = guardarTorneo.insertar(torneo);
+    if (torneoActual == null) {
 
-    if (resultado == -1) {
-        JOptionPane.showMessageDialog(this, "Error");
+        int resultado = guardarTorneo.insertar(torneo);
+
+        if (resultado == -1) {
+            JOptionPane.showMessageDialog(this, "Error");
+        } else {
+            JOptionPane.showMessageDialog(this, "Torneo guardado");
+            dispose();
+        }
+
     } else {
-        JOptionPane.showMessageDialog(this, "Torneo guardado");
-        dispose();
+
+        torneo.setId(torneoActual.getId());
+
+        boolean resultado = guardarTorneo.actualizar(torneo);
+
+        if (resultado == true) {
+            JOptionPane.showMessageDialog(this, "Torneo actualizado");
+            dispose();
+        } else {
+            JOptionPane.showMessageDialog(this, "Error");
+        }
     }
     }//GEN-LAST:event_botonGuardarActionPerformed
 
