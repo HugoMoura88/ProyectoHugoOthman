@@ -88,6 +88,8 @@ public DialogoJugador(java.awt.Frame parent, boolean modal, Jugador jugador) {
 
         jLabel3.setText("Edad:");
 
+        spinnerEdad.setModel(new javax.swing.SpinnerNumberModel(18, 14, 60, 1));
+
         jLabel4.setText("Rol:");
 
         comboRol.addActionListener(this::comboRolActionPerformed);
