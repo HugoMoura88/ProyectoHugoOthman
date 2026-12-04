@@ -5,6 +5,11 @@
 package es.izquierdofp.tourneymanager.ui;
 import es.izquierdofp.tourneymanager.modelo.Juego;
 import es.izquierdofp.tourneymanager.datos.JuegoDAO;
+import es.izquierdofp.tourneymanager.datos.TorneoDAO;
+import es.izquierdofp.tourneymanager.modelo.Torneo;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import javax.swing.JOptionPane;
 /**
  *
  * @author 2DAM
@@ -44,7 +49,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
         txtFecha = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         spinnerPremio = new javax.swing.JSpinner();
-        jCheckBox1 = new javax.swing.JCheckBox();
+        boxOnline = new javax.swing.JCheckBox();
         botonGuardar = new javax.swing.JButton();
         botonCancelar = new javax.swing.JButton();
 
@@ -66,7 +71,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
 
         spinnerPremio.setModel(new javax.swing.SpinnerNumberModel(0.0d, 0.0d, null, 1.0d));
 
-        jCheckBox1.setText("Online");
+        boxOnline.setText("Online");
 
         botonGuardar.setText("Guardar");
         botonGuardar.addActionListener(this::botonGuardarActionPerformed);
@@ -100,7 +105,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
                                 .addComponent(txtFecha, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 158, Short.MAX_VALUE))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(43, 43, 43)
-                        .addComponent(jCheckBox1))
+                        .addComponent(boxOnline))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(101, 101, 101)
                         .addComponent(botonGuardar)
@@ -128,7 +133,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
                     .addComponent(jLabel4)
                     .addComponent(spinnerPremio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
-                .addComponent(jCheckBox1)
+                .addComponent(boxOnline)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(botonGuardar)
@@ -152,7 +157,41 @@ public class DialogoTorneo extends javax.swing.JDialog {
     }//GEN-LAST:event_botonCancelarActionPerformed
 
     private void botonGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonGuardarActionPerformed
-        // TODO add your handling code here:
+          String nombre = txtNombre.getText().trim();
+    Juego juego = (Juego) comboJuego.getSelectedItem();
+    String fecha = txtFecha.getText().trim();
+    double premio = (double) spinnerPremio.getValue();
+    boolean online = boxOnline.isSelected();
+
+    if (nombre.isEmpty() || juego == null || fecha.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Rellena todos los campos !!");
+        return;
+    }
+
+    try {
+        LocalDate.parse(fecha);
+    } catch (DateTimeParseException ex) {
+        JOptionPane.showMessageDialog(this, "Fecha incorrecta");
+        return;
+    }
+
+      Torneo torneo = new Torneo();
+    torneo.setNombre(nombre);
+    torneo.setJuegoId(juego.getId());
+    torneo.setFecha(fecha);
+    torneo.setPremio(premio);
+    torneo.setOnline(online);
+
+    TorneoDAO guardarTorneo = new TorneoDAO();
+
+    int resultado = guardarTorneo.insertar(torneo);
+
+    if (resultado == -1) {
+        JOptionPane.showMessageDialog(this, "Error");
+    } else {
+        JOptionPane.showMessageDialog(this, "Torneo guardado");
+        dispose();
+    }
     }//GEN-LAST:event_botonGuardarActionPerformed
 
     /**
@@ -195,8 +234,8 @@ public class DialogoTorneo extends javax.swing.JDialog {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botonCancelar;
     private javax.swing.JButton botonGuardar;
+    private javax.swing.JCheckBox boxOnline;
     private javax.swing.JComboBox<Juego> comboJuego;
-    private javax.swing.JCheckBox jCheckBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
