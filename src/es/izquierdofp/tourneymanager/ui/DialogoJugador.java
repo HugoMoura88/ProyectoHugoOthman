@@ -4,6 +4,11 @@
  */
 package es.izquierdofp.tourneymanager.ui;
 
+import es.izquierdofp.tourneymanager.datos.RolDAO;
+import es.izquierdofp.tourneymanager.modelo.Rol;
+import es.izquierdofp.tourneymanager.modelo.Jugador;
+import es.izquierdofp.tourneymanager.datos.JugadorDAO;
+import javax.swing.JOptionPane;
 /**
  *
  * @author 2DAM
@@ -19,7 +24,16 @@ public class DialogoJugador extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
     }
+private void cargarRoles() {
 
+    RolDAO rolDAO = new RolDAO();
+
+    for (Rol rol : rolDAO.listar()) {
+        comboRol.addItem(rol);
+    }
+}
+private Jugador jugadorActual;
+private int equipoId;
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -51,6 +65,7 @@ public class DialogoJugador extends javax.swing.JDialog {
         jLabel4.setText("Rol:");
 
         botonGuardar.setText("Guardar");
+        botonGuardar.addActionListener(this::botonGuardarActionPerformed);
 
         botonCancelar.setText("Cancelar");
         botonCancelar.addActionListener(this::botonCancelarActionPerformed);
@@ -114,6 +129,57 @@ public class DialogoJugador extends javax.swing.JDialog {
        dispose();
     }//GEN-LAST:event_botonCancelarActionPerformed
 
+    private void botonGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonGuardarActionPerformed
+       String nick = txtNick.getText().trim();
+    String nombre = txtNombre.getText().trim();
+    int edad = (int) spinnerEdad.getValue();
+    Rol rol = (Rol) comboRol.getSelectedItem();
+
+    if (nick.isEmpty() || nombre.isEmpty() || rol == null) {
+        JOptionPane.showMessageDialog(this, "Rellena todos los campos !!");
+        return;
+    }
+
+    if (edad < 14 || edad > 60) {
+        JOptionPane.showMessageDialog(this, "Edad incorrecta");
+        return;
+    }
+
+    Jugador jugador = new Jugador();
+    jugador.setNick(nick);
+    jugador.setNombre(nombre);
+    jugador.setEdad(edad);
+    jugador.setRolId(rol.getId());
+    jugador.setEquipoId(equipoId);
+
+    JugadorDAO guardarJugador = new JugadorDAO();
+
+    if (jugadorActual == null) {
+
+        int resultado = guardarJugador.insertar(jugador);
+
+        if (resultado == -1) {
+            JOptionPane.showMessageDialog(this, "Error al añadir jugador");
+        } else {
+            JOptionPane.showMessageDialog(this, "Jugador guardado");
+            dispose();
+        }
+
+    } else {
+
+        jugador.setId(jugadorActual.getId());
+
+        boolean resultado = guardarJugador.actualizar(jugador);
+
+        if (resultado == true) {
+            JOptionPane.showMessageDialog(this, "Jugador actualizado");
+            dispose();
+        } else {
+            JOptionPane.showMessageDialog(this, "Error");
+        }
+    }
+    }//GEN-LAST:event_botonGuardarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -154,7 +220,7 @@ public class DialogoJugador extends javax.swing.JDialog {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botonCancelar;
     private javax.swing.JButton botonGuardar;
-    private javax.swing.JComboBox<String> comboRol;
+    private javax.swing.JComboBox<Rol> comboRol;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
