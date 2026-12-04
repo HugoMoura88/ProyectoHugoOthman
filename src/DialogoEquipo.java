@@ -18,6 +18,7 @@ import javax.swing.JOptionPane;
  */
 public class DialogoEquipo extends javax.swing.JDialog {
     private String rutaLogo;
+    private Equipo equipoActual;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogoEquipo.class.getName());
 
     /**
@@ -27,7 +28,30 @@ public class DialogoEquipo extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
     }
+ 
+    public DialogoEquipo(java.awt.Frame parent, boolean modal, Equipo equipo) {
+    this(parent, modal);
 
+    equipoActual = equipo;
+
+    txtNombre.setText(equipo.getNombre());
+    txtCiudad.setText(equipo.getCiudad());
+    spnFundacion.setValue(equipo.getFundacion());
+
+    rutaLogo = equipo.getLogo();
+
+    if (rutaLogo != null && !rutaLogo.isEmpty()) {
+        ImageIcon icono = new ImageIcon(rutaLogo);
+
+        Image imagen = icono.getImage().getScaledInstance(
+                logo.getWidth(),
+                logo.getHeight(),
+                Image.SCALE_SMOOTH);
+
+        logo.setText("");
+        logo.setIcon(new ImageIcon(imagen));
+    }
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -168,22 +192,47 @@ public class DialogoEquipo extends javax.swing.JDialog {
     }//GEN-LAST:event_botonImagenActionPerformed
 
     private void botonGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonGuardarActionPerformed
-       String nombre=txtNombre.getText().trim();
-       String ciudad=txtCiudad.getText().trim();
-       int fundacion=(int)spnFundacion.getValue();
-       
-        if (nombre.isEmpty() || ciudad.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Rellena el nombre y la ciudad !!");
+      String nombre = txtNombre.getText().trim();
+    String ciudad = txtCiudad.getText().trim();
+    int fundacion = (int) spnFundacion.getValue();
+
+    if (nombre.isEmpty() || ciudad.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Rellena el nombre y la ciudad !!");
+        return;
+    }
+
+    Equipo equipo = new Equipo();
+    equipo.setNombre(nombre);
+    equipo.setCiudad(ciudad);
+    equipo.setFundacion(fundacion);
+    equipo.setLogo(rutaLogo);
+
+    EquipoDAO guardarEquipo = new EquipoDAO();
+
+    if (equipoActual == null) {
+
+        int resultado = guardarEquipo.insertar(equipo);
+
+        if (resultado == -1) {
+            JOptionPane.showMessageDialog(this, "Error");
+        } else {
+            JOptionPane.showMessageDialog(this, "Equipo guardado");
+            dispose();
         }
-        
-        Equipo equipo=new Equipo();
-        equipo.setNombre(nombre);
-        equipo.setCiudad(ciudad);
-        equipo.setFundacion(fundacion);
-        equipo.setLogo(rutaLogo);
-        
-        EquipoDAO guardarEquipo=new EquipoDAO();
-        int resultado=guardarEquipo.insertar(equipo);
+
+    } else {
+
+        equipo.setId(equipoActual.getId());
+
+        boolean resultado = guardarEquipo.actualizar(equipo);
+
+        if (resultado == true) {
+            JOptionPane.showMessageDialog(this, "Equipo actualizado");
+            dispose();
+        } else {
+            JOptionPane.showMessageDialog(this, "Error");
+        }
+    }
     }//GEN-LAST:event_botonGuardarActionPerformed
 
     private void botonCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonCancelarActionPerformed
