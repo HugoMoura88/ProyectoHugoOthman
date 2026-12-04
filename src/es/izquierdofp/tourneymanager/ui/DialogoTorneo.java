@@ -10,6 +10,7 @@ import es.izquierdofp.tourneymanager.modelo.Torneo;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import javax.swing.JOptionPane;
+import es.izquierdofp.tourneymanager.datos.DatabaseManager;
 /**
  *
  * @author 2DAM
@@ -49,6 +50,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
     
     public DialogoTorneo(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
+          DatabaseManager.inicializar();
         initComponents();
         cargarJuegos();
     }

@@ -9,6 +9,7 @@ import es.izquierdofp.tourneymanager.modelo.Rol;
 import es.izquierdofp.tourneymanager.modelo.Jugador;
 import es.izquierdofp.tourneymanager.datos.JugadorDAO;
 import javax.swing.JOptionPane;
+import es.izquierdofp.tourneymanager.datos.DatabaseManager;
 /**
  *
  * @author 2DAM
@@ -16,24 +17,49 @@ import javax.swing.JOptionPane;
 public class DialogoJugador extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogoJugador.class.getName());
-
+private Jugador jugadorActual;
+private int equipoId;
     /**
      * Creates new form DialogoJugador
      */
-    public DialogoJugador(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
-        initComponents();
-    }
-private void cargarRoles() {
+    private void cargarRoles() {
 
     RolDAO rolDAO = new RolDAO();
 
     for (Rol rol : rolDAO.listar()) {
+        
         comboRol.addItem(rol);
     }
 }
-private Jugador jugadorActual;
-private int equipoId;
+    public DialogoJugador(java.awt.Frame parent, boolean modal) {
+        super(parent, modal);
+          DatabaseManager.inicializar();
+        initComponents();
+        cargarRoles();
+    }
+public DialogoJugador(java.awt.Frame parent, boolean modal, int equipoId) {
+    this(parent, modal);
+    this.equipoId = equipoId;
+}
+
+public DialogoJugador(java.awt.Frame parent, boolean modal, Jugador jugador) {
+    this(parent, modal);
+
+    jugadorActual = jugador;
+    equipoId = jugador.getEquipoId();
+
+    txtNick.setText(jugador.getNick());
+    txtNombre.setText(jugador.getNombre());
+    spinnerEdad.setValue(jugador.getEdad());
+
+    for (int i = 0; i < comboRol.getItemCount(); i++) {
+        if (comboRol.getItemAt(i).getId() == jugador.getRolId()) {
+            comboRol.setSelectedIndex(i);
+            break;
+        }
+    }
+}
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -63,6 +89,8 @@ private int equipoId;
         jLabel3.setText("Edad:");
 
         jLabel4.setText("Rol:");
+
+        comboRol.addActionListener(this::comboRolActionPerformed);
 
         botonGuardar.setText("Guardar");
         botonGuardar.addActionListener(this::botonGuardarActionPerformed);
@@ -179,6 +207,10 @@ private int equipoId;
         }
     }
     }//GEN-LAST:event_botonGuardarActionPerformed
+
+    private void comboRolActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboRolActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_comboRolActionPerformed
 
     /**
      * @param args the command line arguments
