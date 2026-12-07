@@ -17,6 +17,9 @@ import es.izquierdofp.tourneymanager.ui.JugadoresATableModel;
 import es.izquierdofp.tourneymanager.ui.InscripcionesATableModel;
 import java.util.ArrayList;
 import java.util.HashMap;
+import es.izquierdofp.tourneymanager.ui.DialogoJugador;
+import javax.swing.JOptionPane;
+import es.izquierdofp.tourneymanager.modelo.Jugador;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -50,6 +53,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     initComponents();
     configurarVentana();
     }
+    private void cargarJugadores(int idEquipo) {
+
+    HashMap<Integer, String> nombresRol = new HashMap<>();
+
+    for (Rol rol : rolDAO.listar()) {
+        nombresRol.put(rol.getId(), rol.getNombre());
+    }
+
+    jugadormodel.setDatos(
+            jugadorDAO.listarPorEquipo(idEquipo), nombresRol
+    );
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -422,15 +437,73 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_bscEquiposActionPerformed
 
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
-        // TODO add your handling code here:
+      int fila = tblJugadores.getSelectedRow();
+
+    if (fila == -1) {
+        JOptionPane.showMessageDialog(this, "Selecciona un jugador");
+        return;
+    }
+
+    fila = tblJugadores.convertRowIndexToModel(fila);
+
+    Jugador jugador = jugadormodel.getJugador(fila);
+
+    DialogoJugador dialogo = new DialogoJugador(this, true, jugador);
+
+    dialogo.setLocationRelativeTo(this);
+    dialogo.setVisible(true);
+
+    cargarJugadores(jugador.getEquipoId());
     }//GEN-LAST:event_btnEditarActionPerformed
 
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
-        // TODO add your handling code here:
+        int fila = tblJugadores.getSelectedRow();
+
+    if (fila == -1) {
+        JOptionPane.showMessageDialog(this, "Selecciona un jugador");
+        return;
+    }
+
+    fila = tblJugadores.convertRowIndexToModel(fila);
+
+    Jugador jugador = jugadormodel.getJugador(fila);
+
+    int confirmar = JOptionPane.showConfirmDialog(
+            this,
+            "Quieres eliminar este jugador?",
+            "Confirmar",
+            JOptionPane.YES_NO_OPTION
+    );
+
+    if (confirmar == JOptionPane.YES_OPTION) {
+
+        boolean resultado = jugadorDAO.eliminar(jugador.getId());
+
+        if (resultado == true) {
+            JOptionPane.showMessageDialog(this, "Jugador eliminado");
+            cargarJugadores(jugador.getEquipoId());
+        } else {
+            JOptionPane.showMessageDialog(this, "Error");
+        }
+    }
     }//GEN-LAST:event_btnQuitarActionPerformed
 
     private void btnAñadirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirActionPerformed
-        // TODO add your handling code here:
+          int fila = tblEquipos.getSelectedRow();
+
+    if (fila == -1) {
+        JOptionPane.showMessageDialog(this, "Selecciona un equipo");
+        return;
+    }
+
+    int idEquipo = (int) tblEquipos.getValueAt(fila, 0);
+
+    DialogoJugador dialogo = new DialogoJugador(this, true, idEquipo);
+
+    dialogo.setLocationRelativeTo(this);
+    dialogo.setVisible(true);
+
+    cargarJugadores(idEquipo);
     }//GEN-LAST:event_btnAñadirActionPerformed
 
     private void bscTorneosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bscTorneosActionPerformed
