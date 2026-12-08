@@ -1,3 +1,5 @@
+package es.izquierdofp.tourneymanager.ui;
+
 
 import es.izquierdofp.tourneymanager.datos.EquipoDAO;
 import es.izquierdofp.tourneymanager.modelo.Equipo;
@@ -73,13 +75,15 @@ public class DialogoEquipo extends javax.swing.JDialog {
         botonGuardar = new javax.swing.JButton();
         botonCancelar = new javax.swing.JButton();
 
+        FormListener formListener = new FormListener();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("Nombre:");
 
         jLabel2.setText("Ciudad:");
 
-        txtCiudad.addActionListener(this::txtCiudadActionPerformed);
+        txtCiudad.addActionListener(formListener);
 
         jLabel3.setText("Fundación:");
 
@@ -92,13 +96,13 @@ public class DialogoEquipo extends javax.swing.JDialog {
         logo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         botonImagen.setText("Seleccionar Imagen");
-        botonImagen.addActionListener(this::botonImagenActionPerformed);
+        botonImagen.addActionListener(formListener);
 
         botonGuardar.setText("Guardar");
-        botonGuardar.addActionListener(this::botonGuardarActionPerformed);
+        botonGuardar.addActionListener(formListener);
 
         botonCancelar.setText("Cancelar");
-        botonCancelar.addActionListener(this::botonCancelarActionPerformed);
+        botonCancelar.addActionListener(formListener);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -164,6 +168,26 @@ public class DialogoEquipo extends javax.swing.JDialog {
         );
 
         pack();
+    }
+
+    // Code for dispatching events from components to event handlers.
+
+    private class FormListener implements java.awt.event.ActionListener {
+        FormListener() {}
+        public void actionPerformed(java.awt.event.ActionEvent evt) {
+            if (evt.getSource() == txtCiudad) {
+                DialogoEquipo.this.txtCiudadActionPerformed(evt);
+            }
+            else if (evt.getSource() == botonImagen) {
+                DialogoEquipo.this.botonImagenActionPerformed(evt);
+            }
+            else if (evt.getSource() == botonGuardar) {
+                DialogoEquipo.this.botonGuardarActionPerformed(evt);
+            }
+            else if (evt.getSource() == botonCancelar) {
+                DialogoEquipo.this.botonCancelarActionPerformed(evt);
+            }
+        }
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtCiudadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCiudadActionPerformed

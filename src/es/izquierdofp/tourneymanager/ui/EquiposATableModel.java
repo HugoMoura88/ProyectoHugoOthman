@@ -25,6 +25,9 @@ public class EquiposATableModel extends AbstractTableModel {
         this.datos = datos;
         fireTableDataChanged();
         }
+      public Equipo getEquipo(int fila) {
+    return datos.get(fila);
+}  
     @Override
     public int getRowCount() {
         return datos.size();
