@@ -47,7 +47,7 @@ public class InscripcionesATableModel extends AbstractTableModel {
     public Object getValueAt(int rowIndex, int columnIndex) {
         Inscripcion i = datos.get(rowIndex);
         String tex = i.getPosicion()+"";
-        if (i.getPosicion()==0){
+        if (i.getPosicion()==null){
             tex = "Sin posicion";
         }
         return switch (columnIndex) {
