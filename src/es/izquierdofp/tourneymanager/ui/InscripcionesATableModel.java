@@ -46,11 +46,15 @@ public class InscripcionesATableModel extends AbstractTableModel {
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
         Inscripcion i = datos.get(rowIndex);
+        String tex = i.getPosicion()+"";
+        if (i.getPosicion()==0){
+            tex = "Sin posicion";
+        }
         return switch (columnIndex) {
             case 0 -> i.getId();
             case 1 -> nombresEquipos.getOrDefault(i.getEquipoId(), " - ");
             case 2 -> nombresTorneos.getOrDefault(i.getTorneoId(), " - ");
-            case 3 -> i.getPosicion();
+            case 3 -> tex;
             default -> null;
         };
     }

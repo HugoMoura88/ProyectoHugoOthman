@@ -29,7 +29,8 @@ public class InscripcionDAO {
                 inscripcion.setId(resultado.getInt("id"));
                 inscripcion.setEquipoId(resultado.getInt("equipo_id"));
                 inscripcion.setTorneoId(resultado.getInt("torneo_id"));
-                inscripcion.setPosicion(resultado.getObject("posicion", Integer.class));
+                inscripcion.setPosicion(resultado.getInt("posicion"));
+                
 
                 lista.add(inscripcion);
             }
@@ -263,6 +264,37 @@ public class InscripcionDAO {
                 inscripcion.setEquipoId(resultado.getInt("equipo_id"));
                 inscripcion.setTorneoId(resultado.getInt("torneo_id"));
                 inscripcion.setPosicion(resultado.getObject("posicion", Integer.class));
+
+                lista.add(inscripcion);
+            }
+
+        } catch (SQLException ex) {
+            System.out.println(ex.getMessage());
+        }
+
+        return lista;
+    }
+        public List<Inscripcion> listarPorNombreEquipo(String equipo) {
+
+        List<Inscripcion> lista = new ArrayList<>();
+
+        String sql = "select a.id, a.equipo_id, a.torneo_id, a.posicion from inscripcion as a inner join equipo as b on a.equipo_id = b.id where b.nombre like ? order by torneo_id";
+
+        try (Connection conexion = DatabaseManager.getConnection();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            
+            sentencia.setString(1, "%" + equipo + "%");
+
+            ResultSet resultado = sentencia.executeQuery();
+
+            while (resultado.next()) {
+
+                Inscripcion inscripcion = new Inscripcion();
+
+                inscripcion.setId(resultado.getInt("id"));
+                inscripcion.setEquipoId(resultado.getInt("equipo_id"));
+                inscripcion.setTorneoId(resultado.getInt("torneo_id"));
+                inscripcion.setPosicion(resultado.getInt("posicion"));
 
                 lista.add(inscripcion);
             }

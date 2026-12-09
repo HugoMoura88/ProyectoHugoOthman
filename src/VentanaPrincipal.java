@@ -21,6 +21,7 @@ import es.izquierdofp.tourneymanager.ui.DialogoJugador;
 import javax.swing.JOptionPane;
 import es.izquierdofp.tourneymanager.modelo.Jugador;
 import es.izquierdofp.tourneymanager.ui.DialogoEquipo;
+import java.util.List;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -133,14 +134,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         PanelEquipos.setLayout(PanelEquiposLayout);
         PanelEquiposLayout.setHorizontalGroup(
             PanelEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 794, Short.MAX_VALUE)
+            .addGroup(PanelEquiposLayout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 766, Short.MAX_VALUE)
+                .addContainerGap())
         );
         PanelEquiposLayout.setVerticalGroup(
             PanelEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelEquiposLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(PanelEquiposLayout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(388, 388, 388))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         TablasEquiposJugadores.setTopComponent(PanelEquipos);
@@ -198,7 +202,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     .addComponent(btnQuitarEquipo))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -215,7 +219,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             PanelBusquedaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelBusquedaLayout.createSequentialGroup()
                 .addGap(41, 41, 41)
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 104, Short.MAX_VALUE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(bscEquipos, javax.swing.GroupLayout.PREFERRED_SIZE, 640, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(39, 39, 39))
@@ -424,14 +428,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private class FormListener implements java.awt.event.ActionListener {
         FormListener() {}
         public void actionPerformed(java.awt.event.ActionEvent evt) {
-            if (evt.getSource() == btnEditarTorneo) {
-                VentanaPrincipal.this.btnEditarTorneoActionPerformed(evt);
+            if (evt.getSource() == btnAñadirEquipo) {
+                VentanaPrincipal.this.btnAñadirEquipoActionPerformed(evt);
             }
-            else if (evt.getSource() == btnQuitarTorneo) {
-                VentanaPrincipal.this.btnQuitarTorneoActionPerformed(evt);
+            else if (evt.getSource() == btnEditarEquipo) {
+                VentanaPrincipal.this.btnEditarEquipoActionPerformed(evt);
             }
-            else if (evt.getSource() == btnAñadirTornero) {
-                VentanaPrincipal.this.btnAñadirTorneroActionPerformed(evt);
+            else if (evt.getSource() == btnQuitarEquipo) {
+                VentanaPrincipal.this.btnQuitarEquipoActionPerformed(evt);
             }
             else if (evt.getSource() == bscEquipos) {
                 VentanaPrincipal.this.bscEquiposActionPerformed(evt);
@@ -442,14 +446,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             else if (evt.getSource() == bscInscripciones) {
                 VentanaPrincipal.this.bscInscripcionesActionPerformed(evt);
             }
-            else if (evt.getSource() == btnAñadirEquipo) {
-                VentanaPrincipal.this.btnAñadirEquipoActionPerformed(evt);
+            else if (evt.getSource() == btnAñadirTornero) {
+                VentanaPrincipal.this.btnAñadirTorneroActionPerformed(evt);
             }
-            else if (evt.getSource() == btnEditarEquipo) {
-                VentanaPrincipal.this.btnEditarEquipoActionPerformed(evt);
+            else if (evt.getSource() == btnEditarTorneo) {
+                VentanaPrincipal.this.btnEditarTorneoActionPerformed(evt);
             }
-            else if (evt.getSource() == btnQuitarEquipo) {
-                VentanaPrincipal.this.btnQuitarEquipoActionPerformed(evt);
+            else if (evt.getSource() == btnQuitarTorneo) {
+                VentanaPrincipal.this.btnQuitarTorneoActionPerformed(evt);
             }
         }
     }// </editor-fold>//GEN-END:initComponents
@@ -660,6 +664,20 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
     
     private void buscadores() {
+        HashMap<Integer, String> nombresJuegos = new HashMap<>();
+        HashMap<Integer, String> nombresTorneos = new HashMap<>();
+        HashMap<Integer, String> nombresEquipos = new HashMap<>();
+        HashMap<Integer, String> nombresRol = new HashMap<>();
+
+    for (Juego juego : juegoDAO.listar()) {
+        nombresJuegos.put(juego.getId(), juego.getNombre());
+    }
+    for (Torneo t : torneoDAO.listar()) {
+        nombresTorneos.put(t.getId(), t.getNombre());
+    }
+    for (Equipo e : equipoDAO.listar()) {
+        nombresEquipos.put(e.getId(), e.getNombre());
+    }
     bscEquipos.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
 
         private void filtrarEquipo() {
@@ -687,6 +705,63 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             filtrarEquipo();
         }
     });
+    bscTorneos.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+
+        private void filtrarTorneo() {
+            String texto = bscTorneos.getText().trim();
+
+            if (texto.isEmpty()) {
+                torneoModel.setDatos(torneoDAO.listar(), nombresJuegos);
+            } else {
+                torneoModel.setDatos(torneoDAO.buscar(texto), nombresJuegos);
+            }
+        }
+
+        @Override
+        public void insertUpdate(javax.swing.event.DocumentEvent e) {
+            filtrarTorneo();
+        }
+
+        @Override
+        public void removeUpdate(javax.swing.event.DocumentEvent e) {
+            filtrarTorneo();
+        }
+
+        @Override
+        public void changedUpdate(javax.swing.event.DocumentEvent e) {
+            filtrarTorneo();
+        }
+    });
+    bscInscripciones.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+
+        private void filtrarInscripciones() {
+            String texto = bscInscripciones.getText().trim();
+
+            if (texto.isEmpty()) {
+                inscripcionModel.setDatos(inscripcionDAO.listar(),  nombresEquipos, nombresTorneos);
+            } else {
+                inscripcionModel.setDatos(inscripcionDAO.listarPorNombreEquipo(texto), nombresEquipos, nombresTorneos);
+            }
+        }
+
+        @Override
+        public void insertUpdate(javax.swing.event.DocumentEvent e) {
+            filtrarInscripciones();
+        }
+
+        @Override
+        public void removeUpdate(javax.swing.event.DocumentEvent e) {
+            filtrarInscripciones();
+        }
+
+        @Override
+        public void changedUpdate(javax.swing.event.DocumentEvent e) {
+            filtrarInscripciones();
+        }
+    });
+    
+    
+    
 }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel JPEquipos;

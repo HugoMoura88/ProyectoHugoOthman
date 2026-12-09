@@ -24,8 +24,7 @@ public class JugadoresATableModel extends AbstractTableModel {
         private List<Jugador> datos = new ArrayList<>();
         private Map<Integer, String> nombresRol = new HashMap<>();
         public void setDatos(List<Jugador> datos, Map<Integer, String> nombresRol) {
-        
-            this.datos = datos;
+        this.datos = datos;
         this.nombresRol = nombresRol;
         fireTableDataChanged();
         }

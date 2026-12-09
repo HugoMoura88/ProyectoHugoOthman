@@ -41,13 +41,19 @@ public class TorneoATableModel extends AbstractTableModel {
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
         Torneo t = datos.get(rowIndex);
+        String tex = "";
+        if (t.isOnline()){
+            tex="Online";
+        } else {
+            tex="Offline";
+        }
         return switch (columnIndex) {
             case 0 -> t.getId();
             case 1 -> t.getNombre();
             case 2 -> nombresJuegos.getOrDefault(t.getJuegoId(), " - ");
             case 3 -> t.getFecha();
             case 4 -> t.getPremio();
-            case 5 -> t.isOnline();
+            case 5 -> tex;
             default -> null;
         };
     }
