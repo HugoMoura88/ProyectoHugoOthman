@@ -23,6 +23,8 @@ import es.izquierdofp.tourneymanager.modelo.Jugador;
 import es.izquierdofp.tourneymanager.ui.DialogoEquipo;
 import es.izquierdofp.tourneymanager.ui.DialogoTorneo;
 import java.util.List;
+import es.izquierdofp.tourneymanager.modelo.Inscripcion;
+import es.izquierdofp.tourneymanager.ui.DialogoInscripcion;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -77,6 +79,22 @@ private void cargarTorneos() {
     }
 
     torneoModel.setDatos(torneoDAO.listar(), nombresJuegos);
+}
+private void cargarInscripciones() {
+
+    HashMap<Integer, String> nombresEquipos = new HashMap<>();
+    HashMap<Integer, String> nombresTorneos = new HashMap<>();
+
+    for (Equipo e : equipoDAO.listar()) {
+        nombresEquipos.put(e.getId(), e.getNombre());
+    }
+
+    for (Torneo t : torneoDAO.listar()) {
+        nombresTorneos.put(t.getId(), t.getNombre());
+    }
+
+    inscripcionModel.setDatos(inscripcionDAO.listar(),
+            nombresEquipos, nombresTorneos);
 }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -829,15 +847,62 @@ private void cargarTorneos() {
     }//GEN-LAST:event_btnQuitarTorneo1ActionPerformed
 
     private void btnEditarInscripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarInscripcionActionPerformed
-        // TODO add your handling code here:
+      int fila = tblInscripciones.getSelectedRow();
+
+    if (fila == -1) {
+        JOptionPane.showMessageDialog(this, "Selecciona una inscripcion");
+        return;
+    }
+
+    int idInscripcion = (int) tblInscripciones.getValueAt(fila, 0);
+
+    Inscripcion inscripcion = inscripcionDAO.obtener(idInscripcion);
+
+    DialogoInscripcion dialogo = new DialogoInscripcion(this, true, inscripcion);
+
+    dialogo.setLocationRelativeTo(this);
+    dialogo.setVisible(true);
+
+    cargarInscripciones();
     }//GEN-LAST:event_btnEditarInscripcionActionPerformed
 
     private void btnAñadirInscripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirInscripcionActionPerformed
-        // TODO add your handling code here:
+       DialogoInscripcion dialogo = new DialogoInscripcion(this, true);
+
+    dialogo.setLocationRelativeTo(this);
+    dialogo.setVisible(true);
+
+    cargarInscripciones();
     }//GEN-LAST:event_btnAñadirInscripcionActionPerformed
 
     private void btnQuitarInscripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarInscripcionActionPerformed
-        // TODO add your handling code here:
+        int fila = tblInscripciones.getSelectedRow();
+
+    if (fila == -1) {
+        JOptionPane.showMessageDialog(this, "Selecciona una inscripcion");
+        return;
+    }
+
+    int idInscripcion = (int) tblInscripciones.getValueAt(fila, 0);
+
+    int confirmar = JOptionPane.showConfirmDialog(
+            this,
+            "Quieres eliminar esta inscripcion?",
+            "Confirmar",
+            JOptionPane.YES_NO_OPTION
+    );
+
+    if (confirmar == JOptionPane.YES_OPTION) {
+
+        boolean resultado = inscripcionDAO.eliminar(idInscripcion);
+
+        if (resultado == true) {
+            JOptionPane.showMessageDialog(this, "Inscripcion eliminada");
+            cargarInscripciones();
+        } else {
+            JOptionPane.showMessageDialog(this, "Error");
+        }
+    }
     }//GEN-LAST:event_btnQuitarInscripcionActionPerformed
 
     /**
