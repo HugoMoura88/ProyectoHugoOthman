@@ -157,13 +157,13 @@ private void cargarInscripciones() {
         lblEstado = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
-        jMenuItem2 = new javax.swing.JMenuItem();
+        teExportar = new javax.swing.JMenuItem();
+        teSalir = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
-        jMenuItem3 = new javax.swing.JMenuItem();
-        jMenuItem5 = new javax.swing.JMenuItem();
-        jMenuItem4 = new javax.swing.JMenuItem();
-        jMenuItem6 = new javax.swing.JMenuItem();
+        teNuevo = new javax.swing.JMenuItem();
+        teEditar = new javax.swing.JMenuItem();
+        teEliminar = new javax.swing.JMenuItem();
+        teCatalogos = new javax.swing.JMenuItem();
         jMenu3 = new javax.swing.JMenu();
         teClaro = new javax.swing.JMenuItem();
         teOscuro = new javax.swing.JMenuItem();
@@ -588,37 +588,37 @@ private void cargarInscripciones() {
 
         jMenu1.setText("Archivo");
 
-        jMenuItem1.setText("Exportar CSV");
-        jMenuItem1.addActionListener(formListener);
-        jMenu1.add(jMenuItem1);
+        teExportar.setText("Exportar CSV");
+        teExportar.addActionListener(formListener);
+        jMenu1.add(teExportar);
 
-        jMenuItem2.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem2.setText("Salir");
-        jMenuItem2.addActionListener(formListener);
-        jMenu1.add(jMenuItem2);
+        teSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        teSalir.setText("Salir");
+        teSalir.addActionListener(formListener);
+        jMenu1.add(teSalir);
 
         jMenuBar1.add(jMenu1);
 
         jMenu2.setText("Edicion");
 
-        jMenuItem3.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem3.setText("Nuevo");
-        jMenuItem3.addActionListener(formListener);
-        jMenu2.add(jMenuItem3);
+        teNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        teNuevo.setText("Nuevo");
+        teNuevo.addActionListener(formListener);
+        jMenu2.add(teNuevo);
 
-        jMenuItem5.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem5.setText("Editar");
-        jMenuItem5.addActionListener(formListener);
-        jMenu2.add(jMenuItem5);
+        teEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        teEditar.setText("Editar");
+        teEditar.addActionListener(formListener);
+        jMenu2.add(teEditar);
 
-        jMenuItem4.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
-        jMenuItem4.setText("Eliminar");
-        jMenuItem4.addActionListener(formListener);
-        jMenu2.add(jMenuItem4);
+        teEliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
+        teEliminar.setText("Eliminar");
+        teEliminar.addActionListener(formListener);
+        jMenu2.add(teEliminar);
 
-        jMenuItem6.setText("Catalogos");
-        jMenuItem6.addActionListener(formListener);
-        jMenu2.add(jMenuItem6);
+        teCatalogos.setText("Catalogos");
+        teCatalogos.addActionListener(formListener);
+        jMenu2.add(teCatalogos);
 
         jMenuBar1.add(jMenu2);
 
@@ -719,23 +719,23 @@ private void cargarInscripciones() {
             else if (evt.getSource() == btnQuitarInscripcion) {
                 VentanaPrincipal.this.btnQuitarInscripcionActionPerformed(evt);
             }
-            else if (evt.getSource() == jMenuItem1) {
-                VentanaPrincipal.this.jMenuItem1ActionPerformed(evt);
+            else if (evt.getSource() == teExportar) {
+                VentanaPrincipal.this.teExportarActionPerformed(evt);
             }
-            else if (evt.getSource() == jMenuItem2) {
-                VentanaPrincipal.this.jMenuItem2ActionPerformed(evt);
+            else if (evt.getSource() == teSalir) {
+                VentanaPrincipal.this.teSalirActionPerformed(evt);
             }
-            else if (evt.getSource() == jMenuItem3) {
-                VentanaPrincipal.this.jMenuItem3ActionPerformed(evt);
+            else if (evt.getSource() == teNuevo) {
+                VentanaPrincipal.this.teNuevoActionPerformed(evt);
             }
-            else if (evt.getSource() == jMenuItem4) {
-                VentanaPrincipal.this.jMenuItem4ActionPerformed(evt);
+            else if (evt.getSource() == teEliminar) {
+                VentanaPrincipal.this.teEliminarActionPerformed(evt);
             }
-            else if (evt.getSource() == jMenuItem5) {
-                VentanaPrincipal.this.jMenuItem5ActionPerformed(evt);
+            else if (evt.getSource() == teEditar) {
+                VentanaPrincipal.this.teEditarActionPerformed(evt);
             }
-            else if (evt.getSource() == jMenuItem6) {
-                VentanaPrincipal.this.jMenuItem6ActionPerformed(evt);
+            else if (evt.getSource() == teCatalogos) {
+                VentanaPrincipal.this.teCatalogosActionPerformed(evt);
             }
             else if (evt.getSource() == teClaro) {
                 VentanaPrincipal.this.teClaroActionPerformed(evt);
@@ -748,8 +748,92 @@ private void cargarInscripciones() {
             }
         }
     }// </editor-fold>//GEN-END:initComponents
-    
+
+    private void exportarCSV() {
+    javax.swing.JTable tabla = getTablaPestanaActual();
+    if (tabla == null) {
+        return;
+    }
+
+    javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
+    chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Archivos CSV (*.csv)", "csv"));
+
+    if (chooser.showSaveDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
+        java.io.File archivo = chooser.getSelectedFile();
+        if (!archivo.getName().toLowerCase().endsWith(".csv")) {
+            archivo = new java.io.File(archivo.getAbsolutePath() + ".csv");
+        }
+
+        final java.io.File ficheroFinal = archivo;
+        final javax.swing.table.TableModel modelo = tabla.getModel();
+
+        new javax.swing.SwingWorker<Void, Void>() {
+            @Override
+            protected Void doInBackground() throws Exception {
+                try (java.io.PrintWriter pw = new java.io.PrintWriter(ficheroFinal, "UTF-8")) {
+                    for (int c = 0; c < modelo.getColumnCount(); c++) {
+                        pw.print(modelo.getColumnName(c));
+                        if (c < modelo.getColumnCount() - 1) {
+                            pw.print(";");
+                        }
+                    }
+                    pw.println();
+
+                    for (int f = 0; f < modelo.getRowCount(); f++) {
+                        for (int c = 0; c < modelo.getColumnCount(); c++) {
+                            Object valor = modelo.getValueAt(f, c);
+                            String texto = (valor == null) ? "" : valor.toString().replace(";", ",");
+                            pw.print(texto);
+                            if (c < modelo.getColumnCount() - 1) {
+                                pw.print(";");
+                            }
+                        }
+                        pw.println();
+                    }
+                }
+                return null;
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    get();
+                    javax.swing.JOptionPane.showMessageDialog(
+                            VentanaPrincipal.this,
+                            "Archivo CSV guardado correctamente."
+                    );
+                } catch (Exception ex) {
+                    javax.swing.JOptionPane.showMessageDialog(
+                            VentanaPrincipal.this,
+                            "Error al exportar el CSV: " + ex.getMessage()
+                    );
+                }
+            }
+        }.execute();
+    }
+}
+
+private javax.swing.JTable getTablaPestanaActual() {
+    // Pon aquí el nombre de tu JTabbedPane y tus tablas
+    int pestana = jTabbedPane1.getSelectedIndex();
+    switch (pestana) {
+        case 0:
+            return tblEquipos;
+        case 1:
+            return tblTorneos;
+        case 2:
+            return tblJugadores;
+        case 3:
+            return tblInscripciones;
+        default:
+            return null;
+    }
+}
     private void configurarVentana() {
+     
+    
+
+        
     aplicarOscuro(false);
             tblTorneos.setModel(torneoModel);
             tblEquipos.setModel(equipoModel);
@@ -787,6 +871,9 @@ private void cargarInscripciones() {
         }
     });
     buscadores();
+    iniciarAutoRefresco();
+    tblInscripciones.getColumnModel().getColumn(3).setCellRenderer(new EstadoCeldaRenderer());
+    tblTorneos.getColumnModel().getColumn(5).setCellRenderer(new EstadoCeldaRenderer());
     }
     
     private void btnEditarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarJugadorActionPerformed
@@ -1053,29 +1140,29 @@ private void cargarInscripciones() {
     }
     }//GEN-LAST:event_btnQuitarInscripcionActionPerformed
 
-    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jMenuItem1ActionPerformed
+    private void teExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teExportarActionPerformed
+        exportarCSV();
+    }//GEN-LAST:event_teExportarActionPerformed
 
-    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+    private void teSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teSalirActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jMenuItem2ActionPerformed
+    }//GEN-LAST:event_teSalirActionPerformed
 
-    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+    private void teNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teNuevoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jMenuItem3ActionPerformed
+    }//GEN-LAST:event_teNuevoActionPerformed
 
-    private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
+    private void teEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teEliminarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jMenuItem4ActionPerformed
+    }//GEN-LAST:event_teEliminarActionPerformed
 
-    private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
+    private void teEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teEditarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jMenuItem5ActionPerformed
+    }//GEN-LAST:event_teEditarActionPerformed
 
-    private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
+    private void teCatalogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teCatalogosActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jMenuItem6ActionPerformed
+    }//GEN-LAST:event_teCatalogosActionPerformed
 
     private void teClaroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teClaroActionPerformed
         aplicarOscuro(false);
@@ -1234,6 +1321,30 @@ private void cargarInscripciones() {
 
     }
 }
+    public class EstadoCeldaRenderer extends javax.swing.table.DefaultTableCellRenderer {
+
+    @Override
+    public java.awt.Component getTableCellRendererComponent(
+            javax.swing.JTable table, Object value, boolean isSelected,
+            boolean hasFocus, int row, int column) {
+
+        java.awt.Component c = super.getTableCellRendererComponent(
+                table, value, isSelected, hasFocus, row, column);
+
+        if (!isSelected) {
+            c.setBackground(java.awt.Color.WHITE);
+            c.setForeground(java.awt.Color.BLACK);
+
+            String texto = value.toString().trim();
+            if ("1".equals(texto)) {
+                c.setBackground(new java.awt.Color(212, 237, 218)); // verde suave
+            } else if (texto.equals("Sin posicion")||texto.equals("Offline")) {
+                c.setForeground(java.awt.Color.GRAY);
+            } 
+        }
+        return c;
+    }
+}
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel JPEquipos;
@@ -1269,12 +1380,6 @@ private void cargarInscripciones() {
     private javax.swing.JMenu jMenu3;
     private javax.swing.JMenu jMenu4;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JMenuItem jMenuItem1;
-    private javax.swing.JMenuItem jMenuItem2;
-    private javax.swing.JMenuItem jMenuItem3;
-    private javax.swing.JMenuItem jMenuItem4;
-    private javax.swing.JMenuItem jMenuItem5;
-    private javax.swing.JMenuItem jMenuItem6;
     private javax.swing.JMenuItem jMenuItem9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
@@ -1289,7 +1394,13 @@ private void cargarInscripciones() {
     private javax.swing.JTable tblInscripciones;
     private javax.swing.JTable tblJugadores;
     private javax.swing.JTable tblTorneos;
+    private javax.swing.JMenuItem teCatalogos;
     private javax.swing.JMenuItem teClaro;
+    private javax.swing.JMenuItem teEditar;
+    private javax.swing.JMenuItem teEliminar;
+    private javax.swing.JMenuItem teExportar;
+    private javax.swing.JMenuItem teNuevo;
     private javax.swing.JMenuItem teOscuro;
+    private javax.swing.JMenuItem teSalir;
     // End of variables declaration//GEN-END:variables
 }

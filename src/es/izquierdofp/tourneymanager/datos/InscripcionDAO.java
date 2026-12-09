@@ -29,14 +29,8 @@ public class InscripcionDAO {
                 inscripcion.setId(resultado.getInt("id"));
                 inscripcion.setEquipoId(resultado.getInt("equipo_id"));
                 inscripcion.setTorneoId(resultado.getInt("torneo_id"));
-
-                int posicion = resultado.getInt("posicion");
-
-                if (resultado.wasNull()) {
-                    inscripcion.setPosicion(null);
-                } else {
-                    inscripcion.setPosicion(posicion);
-                }
+                inscripcion.setPosicion(resultado.getInt("posicion"));
+                
 
                 lista.add(inscripcion);
             }
@@ -66,14 +60,7 @@ public class InscripcionDAO {
                 inscripcion.setId(resultado.getInt("id"));
                 inscripcion.setEquipoId(resultado.getInt("equipo_id"));
                 inscripcion.setTorneoId(resultado.getInt("torneo_id"));
-
-                int posicion = resultado.getInt("posicion");
-
-                if (resultado.wasNull()) {
-                    inscripcion.setPosicion(null);
-                } else {
-                    inscripcion.setPosicion(posicion);
-                }
+                inscripcion.setPosicion(resultado.getObject("posicion", Integer.class));
 
                 return inscripcion;
             }
@@ -244,14 +231,7 @@ public class InscripcionDAO {
                 inscripcion.setId(resultado.getInt("id"));
                 inscripcion.setEquipoId(resultado.getInt("equipo_id"));
                 inscripcion.setTorneoId(resultado.getInt("torneo_id"));
-
-                int posicion = resultado.getInt("posicion");
-
-                if (resultado.wasNull()) {
-                    inscripcion.setPosicion(null);
-                } else {
-                    inscripcion.setPosicion(posicion);
-                }
+                inscripcion.setPosicion(resultado.getObject("posicion", Integer.class));
 
                 lista.add(inscripcion);
             }
@@ -283,14 +263,7 @@ public class InscripcionDAO {
                 inscripcion.setId(resultado.getInt("id"));
                 inscripcion.setEquipoId(resultado.getInt("equipo_id"));
                 inscripcion.setTorneoId(resultado.getInt("torneo_id"));
-
-                int posicion = resultado.getInt("posicion");
-
-                if (resultado.wasNull()) {
-                    inscripcion.setPosicion(null);
-                } else {
-                    inscripcion.setPosicion(posicion);
-                }
+                inscripcion.setPosicion(resultado.getObject("posicion", Integer.class));
 
                 lista.add(inscripcion);
             }
@@ -301,8 +274,7 @@ public class InscripcionDAO {
 
         return lista;
     }
-
-    public List<Inscripcion> listarPorNombreEquipo(String equipo) {
+        public List<Inscripcion> listarPorNombreEquipo(String equipo) {
 
         List<Inscripcion> lista = new ArrayList<>();
 
@@ -310,7 +282,7 @@ public class InscripcionDAO {
 
         try (Connection conexion = DatabaseManager.getConnection();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-
+            
             sentencia.setString(1, "%" + equipo + "%");
 
             ResultSet resultado = sentencia.executeQuery();
@@ -322,14 +294,7 @@ public class InscripcionDAO {
                 inscripcion.setId(resultado.getInt("id"));
                 inscripcion.setEquipoId(resultado.getInt("equipo_id"));
                 inscripcion.setTorneoId(resultado.getInt("torneo_id"));
-
-                int posicion = resultado.getInt("posicion");
-
-                if (resultado.wasNull()) {
-                    inscripcion.setPosicion(null);
-                } else {
-                    inscripcion.setPosicion(posicion);
-                }
+                inscripcion.setPosicion(resultado.getInt("posicion"));
 
                 lista.add(inscripcion);
             }
