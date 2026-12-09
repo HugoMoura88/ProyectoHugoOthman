@@ -114,6 +114,7 @@ private void cargarTorneos() {
         });
 
         spinnerPosicion.setModel(new javax.swing.SpinnerNumberModel(1, 1, 16, 1));
+        spinnerPosicion.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
         boxSinJugar.setText("Sin jugar");
         boxSinJugar.addActionListener(new java.awt.event.ActionListener() {
