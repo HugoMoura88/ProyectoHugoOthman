@@ -140,9 +140,9 @@ private void cargarInscripciones() {
         jPanel1 = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
         tblTorneos = new javax.swing.JTable();
-        btnEditarTorneo1 = new javax.swing.JButton();
-        btnAñadirTornero1 = new javax.swing.JButton();
-        btnQuitarTorneo1 = new javax.swing.JButton();
+        btnEditarTorneo = new javax.swing.JButton();
+        btnAñadirTorneo = new javax.swing.JButton();
+        btnQuitarTorneo = new javax.swing.JButton();
         JPInscripcion = new javax.swing.JPanel();
         PanelBusqueda4 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
@@ -398,17 +398,17 @@ private void cargarInscripciones() {
         ));
         jScrollPane3.setViewportView(tblTorneos);
 
-        btnEditarTorneo1.setText("Editar");
-        btnEditarTorneo1.setBorder(null);
-        btnEditarTorneo1.addActionListener(formListener);
+        btnEditarTorneo.setText("Editar");
+        btnEditarTorneo.setBorder(null);
+        btnEditarTorneo.addActionListener(formListener);
 
-        btnAñadirTornero1.setText("Añadir");
-        btnAñadirTornero1.setBorder(null);
-        btnAñadirTornero1.addActionListener(formListener);
+        btnAñadirTorneo.setText("Añadir");
+        btnAñadirTorneo.setBorder(null);
+        btnAñadirTorneo.addActionListener(formListener);
 
-        btnQuitarTorneo1.setText("Quitar");
-        btnQuitarTorneo1.setBorder(null);
-        btnQuitarTorneo1.addActionListener(formListener);
+        btnQuitarTorneo.setText("Quitar");
+        btnQuitarTorneo.setBorder(null);
+        btnQuitarTorneo.addActionListener(formListener);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -420,11 +420,11 @@ private void cargarInscripciones() {
                 .addContainerGap())
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(btnAñadirTornero1, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnAñadirTorneo, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnEditarTorneo1, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnEditarTorneo, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnQuitarTorneo1, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnQuitarTorneo, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -435,9 +435,9 @@ private void cargarInscripciones() {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnEditarTorneo1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(btnQuitarTorneo1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(btnAñadirTornero1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnEditarTorneo, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnQuitarTorneo, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnAñadirTorneo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -698,14 +698,14 @@ private void cargarInscripciones() {
             else if (evt.getSource() == bscTorneos) {
                 VentanaPrincipal.this.bscTorneosActionPerformed(evt);
             }
-            else if (evt.getSource() == btnEditarTorneo1) {
-                VentanaPrincipal.this.btnEditarTorneo1ActionPerformed(evt);
+            else if (evt.getSource() == btnEditarTorneo) {
+                VentanaPrincipal.this.btnEditarTorneoActionPerformed(evt);
             }
-            else if (evt.getSource() == btnAñadirTornero1) {
-                VentanaPrincipal.this.btnAñadirTornero1ActionPerformed(evt);
+            else if (evt.getSource() == btnAñadirTorneo) {
+                VentanaPrincipal.this.btnAñadirTorneoActionPerformed(evt);
             }
-            else if (evt.getSource() == btnQuitarTorneo1) {
-                VentanaPrincipal.this.btnQuitarTorneo1ActionPerformed(evt);
+            else if (evt.getSource() == btnQuitarTorneo) {
+                VentanaPrincipal.this.btnQuitarTorneoActionPerformed(evt);
             }
             else if (evt.getSource() == bscInscripciones) {
                 VentanaPrincipal.this.bscInscripcionesActionPerformed(evt);
@@ -728,11 +728,11 @@ private void cargarInscripciones() {
             else if (evt.getSource() == teNuevo) {
                 VentanaPrincipal.this.teNuevoActionPerformed(evt);
             }
-            else if (evt.getSource() == teEliminar) {
-                VentanaPrincipal.this.teEliminarActionPerformed(evt);
-            }
             else if (evt.getSource() == teEditar) {
                 VentanaPrincipal.this.teEditarActionPerformed(evt);
+            }
+            else if (evt.getSource() == teEliminar) {
+                VentanaPrincipal.this.teEliminarActionPerformed(evt);
             }
             else if (evt.getSource() == teCatalogos) {
                 VentanaPrincipal.this.teCatalogosActionPerformed(evt);
@@ -1017,7 +1017,7 @@ private javax.swing.JTable getTablaPestanaActual() {
         // TODO add your handling code here:
     }//GEN-LAST:event_bscInscripcionesActionPerformed
 
-    private void btnEditarTorneo1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarTorneo1ActionPerformed
+    private void btnEditarTorneoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarTorneoActionPerformed
         
     int fila = tblTorneos.getSelectedRow();
 
@@ -1037,21 +1037,21 @@ private javax.swing.JTable getTablaPestanaActual() {
 
     cargarTorneos();
     
-    }//GEN-LAST:event_btnEditarTorneo1ActionPerformed
+    }//GEN-LAST:event_btnEditarTorneoActionPerformed
     private void iniciarAutoRefresco() {
     javax.swing.Timer timer = new javax.swing.Timer(3000, e -> actualizarBarraEstado());
     timer.start();
 }
-    private void btnAñadirTornero1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirTornero1ActionPerformed
+    private void btnAñadirTorneoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirTorneoActionPerformed
           DialogoTorneo dialogo = new DialogoTorneo(this, true);
 
     dialogo.setLocationRelativeTo(this);
     dialogo.setVisible(true);
 
     cargarTorneos();
-    }//GEN-LAST:event_btnAñadirTornero1ActionPerformed
+    }//GEN-LAST:event_btnAñadirTorneoActionPerformed
 
-    private void btnQuitarTorneo1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarTorneo1ActionPerformed
+    private void btnQuitarTorneoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarTorneoActionPerformed
          int fila = tblTorneos.getSelectedRow();
 
     if (fila == -1) {
@@ -1079,7 +1079,7 @@ private javax.swing.JTable getTablaPestanaActual() {
             JOptionPane.showMessageDialog(this, "Error");
         }
     }
-    }//GEN-LAST:event_btnQuitarTorneo1ActionPerformed
+    }//GEN-LAST:event_btnQuitarTorneoActionPerformed
 
     private void btnEditarInscripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarInscripcionActionPerformed
       int fila = tblInscripciones.getSelectedRow();
@@ -1145,19 +1145,72 @@ private javax.swing.JTable getTablaPestanaActual() {
     }//GEN-LAST:event_teExportarActionPerformed
 
     private void teSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teSalirActionPerformed
-        // TODO add your handling code here:
+        int opcion = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            "¿Seguro que quieres salir de TourneyManager?",
+            "Salir",
+            javax.swing.JOptionPane.YES_NO_OPTION
+    );
+    if (opcion == javax.swing.JOptionPane.YES_OPTION) {
+        dispose();
+    }
     }//GEN-LAST:event_teSalirActionPerformed
+    private void nuevoEnPestanaActual() {
+    int pestana = jTabbedPane1.getSelectedIndex(); // cambia jTabbedPane1 por el nombre de tu pestaña
+    switch (pestana) {
+        case 0:
+            btnAñadirEquipo.doClick();
+            break;
+        case 1:
+            btnAñadirTorneo.doClick();
+            break;
+        case 2:
+            btnAñadirInscripcion.doClick();
+            break;
+    }
+}
 
+private void editarEnPestanaActual() {
+    int pestana = jTabbedPane1.getSelectedIndex();
+    switch (pestana) {
+        case 0:
+            btnEditarEquipo.doClick();
+            break;
+        case 1:
+            btnEditarTorneo.doClick();
+            break;
+        case 2:
+            btnEditarJugador.doClick();
+            break;
+        case 3:
+            btnEditarInscripcion.doClick();
+            break;
+    }
+}
+private void borrarEnPestanaActual() {
+    int pestana = jTabbedPane1.getSelectedIndex();
+    switch (pestana) {
+        case 0:
+            btnQuitarEquipo.doClick();
+            break;
+        case 1:
+            btnQuitarTorneo.doClick();
+            break;
+        case 2:
+            btnQuitarInscripcion.doClick();
+            break;
+    }
+}
     private void teNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teNuevoActionPerformed
-        // TODO add your handling code here:
+        nuevoEnPestanaActual();
     }//GEN-LAST:event_teNuevoActionPerformed
 
     private void teEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teEliminarActionPerformed
-        // TODO add your handling code here:
+        borrarEnPestanaActual();
     }//GEN-LAST:event_teEliminarActionPerformed
 
     private void teEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teEditarActionPerformed
-        // TODO add your handling code here:
+        editarEnPestanaActual();
     }//GEN-LAST:event_teEditarActionPerformed
 
     private void teCatalogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teCatalogosActionPerformed
@@ -1344,7 +1397,9 @@ private javax.swing.JTable getTablaPestanaActual() {
         }
         return c;
     }
+
 }
+    
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel JPEquipos;
@@ -1362,15 +1417,15 @@ private javax.swing.JTable getTablaPestanaActual() {
     private javax.swing.JButton btnAñadirEquipo;
     private javax.swing.JButton btnAñadirInscripcion;
     private javax.swing.JButton btnAñadirJugador;
-    private javax.swing.JButton btnAñadirTornero1;
+    private javax.swing.JButton btnAñadirTorneo;
     private javax.swing.JButton btnEditarEquipo;
     private javax.swing.JButton btnEditarInscripcion;
     private javax.swing.JButton btnEditarJugador;
-    private javax.swing.JButton btnEditarTorneo1;
+    private javax.swing.JButton btnEditarTorneo;
     private javax.swing.JButton btnQuitarEquipo;
     private javax.swing.JButton btnQuitarInscripcion;
     private javax.swing.JButton btnQuitarJugador;
-    private javax.swing.JButton btnQuitarTorneo1;
+    private javax.swing.JButton btnQuitarTorneo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;

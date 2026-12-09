@@ -77,6 +77,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
         boxOnline = new javax.swing.JCheckBox();
         botonGuardar = new javax.swing.JButton();
         botonCancelar = new javax.swing.JButton();
+        lblJugador = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -104,6 +105,8 @@ public class DialogoTorneo extends javax.swing.JDialog {
         botonCancelar.setText("Cancelar");
         botonCancelar.addActionListener(this::botonCancelarActionPerformed);
 
+        lblJugador.setText("lblTorneo");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -121,7 +124,6 @@ public class DialogoTorneo extends javax.swing.JDialog {
                                     .addComponent(jLabel3)
                                     .addComponent(jLabel4))
                                 .addGap(13, 13, 13)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(comboJuego, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -135,13 +137,18 @@ public class DialogoTorneo extends javax.swing.JDialog {
                         .addGap(101, 101, 101)
                         .addComponent(botonGuardar)
                         .addGap(34, 34, 34)
-                        .addComponent(botonCancelar)))
+                        .addComponent(botonCancelar))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(176, 176, 176)
+                        .addComponent(lblJugador)))
                 .addContainerGap(117, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(21, 21, 21)
+                .addContainerGap()
+                .addComponent(lblJugador)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -159,7 +166,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
                     .addComponent(spinnerPremio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
                 .addComponent(boxOnline)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(botonGuardar)
                     .addComponent(botonCancelar))
@@ -281,6 +288,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel lblJugador;
     private javax.swing.JSpinner spinnerPremio;
     private javax.swing.JTextField txtFecha;
     private javax.swing.JTextField txtNombre;

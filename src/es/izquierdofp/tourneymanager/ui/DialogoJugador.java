@@ -79,6 +79,7 @@ public DialogoJugador(java.awt.Frame parent, boolean modal, Jugador jugador) {
         comboRol = new javax.swing.JComboBox<>();
         botonGuardar = new javax.swing.JButton();
         botonCancelar = new javax.swing.JButton();
+        lblJugador = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -99,6 +100,8 @@ public DialogoJugador(java.awt.Frame parent, boolean modal, Jugador jugador) {
 
         botonCancelar.setText("Cancelar");
         botonCancelar.addActionListener(this::botonCancelarActionPerformed);
+
+        lblJugador.setText("jLabel5");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -123,13 +126,18 @@ public DialogoJugador(java.awt.Frame parent, boolean modal, Jugador jugador) {
                         .addGap(94, 94, 94)
                         .addComponent(botonGuardar)
                         .addGap(38, 38, 38)
-                        .addComponent(botonCancelar)))
+                        .addComponent(botonCancelar))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(159, 159, 159)
+                        .addComponent(lblJugador)))
                 .addContainerGap(120, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(20, 20, 20)
+                .addContainerGap()
+                .addComponent(lblJugador)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(txtNick, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -145,7 +153,7 @@ public DialogoJugador(java.awt.Frame parent, boolean modal, Jugador jugador) {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
                     .addComponent(comboRol, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(botonGuardar)
                     .addComponent(botonCancelar))
@@ -259,6 +267,7 @@ public DialogoJugador(java.awt.Frame parent, boolean modal, Jugador jugador) {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel lblJugador;
     private javax.swing.JSpinner spinnerEdad;
     private javax.swing.JTextField txtNick;
     private javax.swing.JTextField txtNombre;

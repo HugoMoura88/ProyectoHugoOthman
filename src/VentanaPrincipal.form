@@ -590,11 +590,11 @@
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="btnAñadirTornero1" min="-2" pref="85" max="-2" attributes="0"/>
+                          <Component id="btnAñadirTorneo" min="-2" pref="85" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="btnEditarTorneo1" min="-2" pref="85" max="-2" attributes="0"/>
+                          <Component id="btnEditarTorneo" min="-2" pref="85" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
-                          <Component id="btnQuitarTorneo1" min="-2" pref="85" max="-2" attributes="0"/>
+                          <Component id="btnQuitarTorneo" min="-2" pref="85" max="-2" attributes="0"/>
                           <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
@@ -607,10 +607,10 @@
                           <EmptySpace type="unrelated" min="-2" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="103" alignment="1" groupAlignment="3" attributes="0">
-                                  <Component id="btnEditarTorneo1" alignment="3" min="-2" pref="27" max="-2" attributes="0"/>
-                                  <Component id="btnQuitarTorneo1" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
+                                  <Component id="btnEditarTorneo" alignment="3" min="-2" pref="27" max="-2" attributes="0"/>
+                                  <Component id="btnQuitarTorneo" alignment="3" min="-2" pref="28" max="-2" attributes="0"/>
                               </Group>
-                              <Component id="btnAñadirTornero1" alignment="1" min="-2" pref="27" max="-2" attributes="0"/>
+                              <Component id="btnAñadirTorneo" alignment="1" min="-2" pref="27" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace max="32767" attributes="0"/>
                       </Group>
@@ -639,7 +639,7 @@
                     </Component>
                   </SubComponents>
                 </Container>
-                <Component class="javax.swing.JButton" name="btnEditarTorneo1">
+                <Component class="javax.swing.JButton" name="btnEditarTorneo">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Editar"/>
                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -647,10 +647,10 @@
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEditarTorneo1ActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEditarTorneoActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="btnA&#xf1;adirTornero1">
+                <Component class="javax.swing.JButton" name="btnA&#xf1;adirTorneo">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="A&#xf1;adir"/>
                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -658,10 +658,10 @@
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnA&#xf1;adirTornero1ActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnA&#xf1;adirTorneoActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="btnQuitarTorneo1">
+                <Component class="javax.swing.JButton" name="btnQuitarTorneo">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Quitar"/>
                     <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -669,7 +669,7 @@
                     </Property>
                   </Properties>
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnQuitarTorneo1ActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnQuitarTorneoActionPerformed"/>
                   </Events>
                 </Component>
               </SubComponents>
