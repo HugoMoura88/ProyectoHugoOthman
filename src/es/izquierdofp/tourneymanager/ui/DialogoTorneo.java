@@ -17,26 +17,41 @@ import es.izquierdofp.tourneymanager.datos.DatabaseManager;
  */
 public class DialogoTorneo extends javax.swing.JDialog {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogoTorneo.class.getName());
+     public DialogoTorneo(java.awt.Frame parent, boolean modal) {
+        super(parent, modal);
+        DatabaseManager.inicializar();
+        initComponents();
+        cargarJuegos();
+        lblTorneo.setText("Crear torneo");
+    }
 
-      private Torneo torneoActual;
-      public DialogoTorneo(java.awt.Frame parent, boolean modal, Torneo torneo) {
+    public DialogoTorneo(java.awt.Frame parent, boolean modal, Torneo torneo) {
         this(parent, modal);
 
         torneoActual = torneo;
 
-        txtNombre.setText(torneo.getNombre());
-        txtFecha.setText(torneo.getFecha());
-        spinnerPremio.setValue(torneo.getPremio());
-        boxOnline.setSelected(torneo.isOnline());
+        if (torneo == null) {
+            lblTorneo.setText("Crear torneo");
+        } else {
+            lblTorneo.setText("Editar torneo");
+            txtNombre.setText(torneo.getNombre());
+            txtFecha.setText(torneo.getFecha());
+            spinnerPremio.setValue(torneo.getPremio());
+            boxOnline.setSelected(torneo.isOnline());
 
-        for (int i = 0; i < comboJuego.getItemCount(); i++) {
-            if (comboJuego.getItemAt(i).getId() == torneo.getJuegoId()) {
-                comboJuego.setSelectedIndex(i);
-                break;
+            for (int i = 0; i < comboJuego.getItemCount(); i++) {
+                if (comboJuego.getItemAt(i).getId() == torneo.getJuegoId()) {
+                    comboJuego.setSelectedIndex(i);
+                    break;
+                }
             }
         }
     }
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogoTorneo.class.getName());
+
+      private Torneo torneoActual;
+     
 
     private void cargarJuegos() {
 
@@ -48,12 +63,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
 }
      
     
-    public DialogoTorneo(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
-          DatabaseManager.inicializar();
-        initComponents();
-        cargarJuegos();
-    }
+   
  
 
 
@@ -77,7 +87,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
         boxOnline = new javax.swing.JCheckBox();
         botonGuardar = new javax.swing.JButton();
         botonCancelar = new javax.swing.JButton();
-        lblJugador = new javax.swing.JLabel();
+        lblTorneo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -93,7 +103,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
 
         txtFecha.setText("AAAA-MM-DD");
 
-        jLabel4.setText("Premio");
+        jLabel4.setText("Premio:");
 
         spinnerPremio.setModel(new javax.swing.SpinnerNumberModel(0.0d, 0.0d, null, 1.0d));
 
@@ -105,7 +115,8 @@ public class DialogoTorneo extends javax.swing.JDialog {
         botonCancelar.setText("Cancelar");
         botonCancelar.addActionListener(this::botonCancelarActionPerformed);
 
-        lblJugador.setText("lblTorneo");
+        lblTorneo.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblTorneo.setText("  ");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -114,59 +125,67 @@ public class DialogoTorneo extends javax.swing.JDialog {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel1)
-                                .addComponent(jLabel2))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jLabel3)
-                                    .addComponent(jLabel4))
-                                .addGap(13, 13, 13)))
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(comboJuego, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(spinnerPremio, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(txtFecha, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 158, Short.MAX_VALUE))))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(43, 43, 43)
-                        .addComponent(boxOnline))
-                    .addGroup(layout.createSequentialGroup()
                         .addGap(101, 101, 101)
                         .addComponent(botonGuardar)
                         .addGap(34, 34, 34)
                         .addComponent(botonCancelar))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(176, 176, 176)
-                        .addComponent(lblJugador)))
-                .addContainerGap(117, Short.MAX_VALUE))
+                        .addGap(165, 165, 165)
+                        .addComponent(boxOnline))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(100, 100, 100)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel4)
+                                .addGap(18, 18, 18)
+                                .addComponent(spinnerPremio, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap(83, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel3)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addGap(18, 18, 18)
+                                .addComponent(comboJuego, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(61, 61, 61))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(lblTorneo, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(94, 94, 94))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblJugador)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(19, 19, 19)
+                .addComponent(lblTorneo, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(35, 35, 35)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(24, 24, 24)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(comboJuego, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(24, 24, 24)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(26, 26, 26)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
                     .addComponent(spinnerPremio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(26, 26, 26)
-                .addComponent(boxOnline)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
+                .addComponent(boxOnline)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(botonGuardar)
                     .addComponent(botonCancelar))
@@ -288,7 +307,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel lblJugador;
+    private javax.swing.JLabel lblTorneo;
     private javax.swing.JSpinner spinnerPremio;
     private javax.swing.JTextField txtFecha;
     private javax.swing.JTextField txtNombre;
