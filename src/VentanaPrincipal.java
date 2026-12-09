@@ -558,7 +558,10 @@ private void cargarInscripciones() {
     private class FormListener implements java.awt.event.ActionListener {
         FormListener() {}
         public void actionPerformed(java.awt.event.ActionEvent evt) {
-            if (evt.getSource() == btnAñadirEquipo) {
+            if (evt.getSource() == bscEquipos) {
+                VentanaPrincipal.this.bscEquiposActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnAñadirEquipo) {
                 VentanaPrincipal.this.btnAñadirEquipoActionPerformed(evt);
             }
             else if (evt.getSource() == btnEditarEquipo) {
@@ -576,14 +579,8 @@ private void cargarInscripciones() {
             else if (evt.getSource() == btnQuitarJugador) {
                 VentanaPrincipal.this.btnQuitarJugadorActionPerformed(evt);
             }
-            else if (evt.getSource() == bscEquipos) {
-                VentanaPrincipal.this.bscEquiposActionPerformed(evt);
-            }
             else if (evt.getSource() == bscTorneos) {
                 VentanaPrincipal.this.bscTorneosActionPerformed(evt);
-            }
-            else if (evt.getSource() == bscInscripciones) {
-                VentanaPrincipal.this.bscInscripcionesActionPerformed(evt);
             }
             else if (evt.getSource() == btnEditarTorneo1) {
                 VentanaPrincipal.this.btnEditarTorneo1ActionPerformed(evt);
@@ -593,6 +590,9 @@ private void cargarInscripciones() {
             }
             else if (evt.getSource() == btnQuitarTorneo1) {
                 VentanaPrincipal.this.btnQuitarTorneo1ActionPerformed(evt);
+            }
+            else if (evt.getSource() == bscInscripciones) {
+                VentanaPrincipal.this.bscInscripcionesActionPerformed(evt);
             }
             else if (evt.getSource() == btnEditarInscripcion) {
                 VentanaPrincipal.this.btnEditarInscripcionActionPerformed(evt);
