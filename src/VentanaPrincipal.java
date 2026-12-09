@@ -21,6 +21,7 @@ import es.izquierdofp.tourneymanager.ui.DialogoJugador;
 import javax.swing.JOptionPane;
 import es.izquierdofp.tourneymanager.modelo.Jugador;
 import es.izquierdofp.tourneymanager.ui.DialogoEquipo;
+import es.izquierdofp.tourneymanager.ui.DialogoTorneo;
 import java.util.List;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -67,7 +68,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             jugadorDAO.listarPorEquipo(idEquipo), nombresRol
     );
 }
+private void cargarTorneos() {
 
+    HashMap<Integer, String> nombresJuegos = new HashMap<>();
+
+    for (Juego juego : juegoDAO.listar()) {
+        nombresJuegos.put(juego.getId(), juego.getNombre());
+    }
+
+    torneoModel.setDatos(torneoDAO.listar(), nombresJuegos);
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -600,7 +610,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         nombresEquipos.put(e.getId(), e.getNombre());
     }
     for (Rol r : rolDAO.listar()) {
-        nombresJuegos.put(r.getId(), r.getNombre());
+        nombresRol.put(r.getId(), r.getNombre());
     }
     equipoModel.setDatos(equipoDAO.listar());
     torneoModel.setDatos(torneoDAO.listar(), nombresJuegos);
@@ -759,15 +769,63 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_bscInscripcionesActionPerformed
 
     private void btnEditarTorneo1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarTorneo1ActionPerformed
-        // TODO add your handling code here:
+        
+    int fila = tblTorneos.getSelectedRow();
+
+    if (fila == -1) {
+        JOptionPane.showMessageDialog(this, "Selecciona un torneo");
+        return;
+    }
+
+    int idTorneo = (int) tblTorneos.getValueAt(fila, 0);
+
+    Torneo torneo = torneoDAO.obtener(idTorneo);
+
+    DialogoTorneo dialogo = new DialogoTorneo(this, true, torneo);
+
+    dialogo.setLocationRelativeTo(this);
+    dialogo.setVisible(true);
+
+    cargarTorneos();
     }//GEN-LAST:event_btnEditarTorneo1ActionPerformed
 
     private void btnAñadirTornero1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirTornero1ActionPerformed
-        // TODO add your handling code here:
+          DialogoTorneo dialogo = new DialogoTorneo(this, true);
+
+    dialogo.setLocationRelativeTo(this);
+    dialogo.setVisible(true);
+
+    cargarTorneos();
     }//GEN-LAST:event_btnAñadirTornero1ActionPerformed
 
     private void btnQuitarTorneo1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarTorneo1ActionPerformed
-        // TODO add your handling code here:
+         int fila = tblTorneos.getSelectedRow();
+
+    if (fila == -1) {
+        JOptionPane.showMessageDialog(this, "Selecciona un torneo");
+        return;
+    }
+
+    int idTorneo = (int) tblTorneos.getValueAt(fila, 0);
+
+    int confirmar = JOptionPane.showConfirmDialog(
+            this,
+            "Quieres eliminar este torneo y sus inscripciones?",
+            "Confirmar",
+            JOptionPane.YES_NO_OPTION
+    );
+
+    if (confirmar == JOptionPane.YES_OPTION) {
+
+        boolean resultado = torneoDAO.eliminar(idTorneo);
+
+        if (resultado == true) {
+            JOptionPane.showMessageDialog(this, "Torneo eliminado");
+            cargarTorneos();
+        } else {
+            JOptionPane.showMessageDialog(this, "Error");
+        }
+    }
     }//GEN-LAST:event_btnQuitarTorneo1ActionPerformed
 
     private void btnEditarInscripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarInscripcionActionPerformed
