@@ -70,4 +70,20 @@
     nbproject/build-impl.xml file. 
 
     -->
+    <target name="-post-jar">
+
+    <jar destfile="${dist.dir}/TourneyManager-1.0.jar"
+         duplicate="preserve">
+
+        <manifest>
+            <attribute name="Main-Class" value="VentanaPrincipal"/>
+        </manifest>
+
+        <fileset dir="${build.classes.dir}"/>
+
+        <zipgroupfileset dir="lib" includes="*.jar"/>
+
+    </jar>
+
+</target>
 </project>
