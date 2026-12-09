@@ -55,6 +55,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      * Creates new form VentanaPrincipal
      */
     public VentanaPrincipal() {
+    iniciarAutoRefresco();
     DatabaseManager.inicializar();
     initComponents();
     configurarVentana();
@@ -84,6 +85,7 @@ private void cargarTorneos() {
     }
 
     torneoModel.setDatos(torneoDAO.listar(), nombresJuegos);
+    configurarExtras();
 }
 private void cargarInscripciones() {
 
@@ -100,6 +102,7 @@ private void cargarInscripciones() {
 
     inscripcionModel.setDatos(inscripcionDAO.listar(),
             nombresEquipos, nombresTorneos);
+    configurarExtras();
 }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -151,12 +154,18 @@ private void cargarInscripciones() {
         btnQuitarInscripcion = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         lblEstado = new javax.swing.JLabel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenuItem1 = new javax.swing.JMenuItem();
+        jMenu2 = new javax.swing.JMenu();
+        jMenu3 = new javax.swing.JMenu();
+        jMenu4 = new javax.swing.JMenu();
 
         FormListener formListener = new FormListener();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jTabbedPane1.setTabLayoutPolicy(javax.swing.JTabbedPane.SCROLL_TAB_LAYOUT);
+        jTabbedPane1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         JPEquipos.setAutoscrolls(true);
 
@@ -173,8 +182,8 @@ private void cargarInscripciones() {
             .addGroup(PanelBusquedaLayout.createSequentialGroup()
                 .addGap(61, 61, 61)
                 .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(27, 27, 27)
-                .addComponent(bscEquipos, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(bscEquipos, javax.swing.GroupLayout.PREFERRED_SIZE, 425, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(234, 234, 234))
         );
         PanelBusquedaLayout.setVerticalGroup(
@@ -435,7 +444,7 @@ private void cargarInscripciones() {
                     .addGroup(JPTorneosLayout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(PanelBusqueda3, javax.swing.GroupLayout.PREFERRED_SIZE, 618, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(27, Short.MAX_VALUE))
+                .addContainerGap(23, Short.MAX_VALUE))
         );
         JPTorneosLayout.setVerticalGroup(
             JPTorneosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -552,7 +561,7 @@ private void cargarInscripciones() {
 
         jTabbedPane1.addTab("Inscripciones", JPInscripcion);
 
-        lblEstado.setText("Estado:");
+        lblEstado.setText("Estado");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -567,6 +576,25 @@ private void cargarInscripciones() {
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(lblEstado)
         );
+
+        jMenu1.setText("Archivo");
+
+        jMenuItem1.setText("Exportar csv");
+        jMenuItem1.addActionListener(formListener);
+        jMenu1.add(jMenuItem1);
+
+        jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Edicion");
+        jMenuBar1.add(jMenu2);
+
+        jMenu3.setText("Ver");
+        jMenuBar1.add(jMenu3);
+
+        jMenu4.setText("Ayuda");
+        jMenuBar1.add(jMenu4);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -583,8 +611,7 @@ private void cargarInscripciones() {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(28, 28, 28)
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 446, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
@@ -619,6 +646,18 @@ private void cargarInscripciones() {
             else if (evt.getSource() == btnQuitarJugador) {
                 VentanaPrincipal.this.btnQuitarJugadorActionPerformed(evt);
             }
+            else if (evt.getSource() == bscTorneos) {
+                VentanaPrincipal.this.bscTorneosActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnEditarTorneo1) {
+                VentanaPrincipal.this.btnEditarTorneo1ActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnAñadirTornero1) {
+                VentanaPrincipal.this.btnAñadirTornero1ActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnQuitarTorneo1) {
+                VentanaPrincipal.this.btnQuitarTorneo1ActionPerformed(evt);
+            }
             else if (evt.getSource() == bscInscripciones) {
                 VentanaPrincipal.this.bscInscripcionesActionPerformed(evt);
             }
@@ -631,17 +670,8 @@ private void cargarInscripciones() {
             else if (evt.getSource() == btnQuitarInscripcion) {
                 VentanaPrincipal.this.btnQuitarInscripcionActionPerformed(evt);
             }
-            else if (evt.getSource() == bscTorneos) {
-                VentanaPrincipal.this.bscTorneosActionPerformed(evt);
-            }
-            else if (evt.getSource() == btnEditarTorneo1) {
-                VentanaPrincipal.this.btnEditarTorneo1ActionPerformed(evt);
-            }
-            else if (evt.getSource() == btnAñadirTornero1) {
-                VentanaPrincipal.this.btnAñadirTornero1ActionPerformed(evt);
-            }
-            else if (evt.getSource() == btnQuitarTorneo1) {
-                VentanaPrincipal.this.btnQuitarTorneo1ActionPerformed(evt);
+            else if (evt.getSource() == jMenuItem1) {
+                VentanaPrincipal.this.jMenuItem1ActionPerformed(evt);
             }
         }
     }// </editor-fold>//GEN-END:initComponents
@@ -683,6 +713,7 @@ private void cargarInscripciones() {
         }
     });
     buscadores();
+    configurarExtras();
     }
     
     private void btnEditarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarJugadorActionPerformed
@@ -845,8 +876,12 @@ private void cargarInscripciones() {
     dialogo.setVisible(true);
 
     cargarTorneos();
+    
     }//GEN-LAST:event_btnEditarTorneo1ActionPerformed
-
+    private void iniciarAutoRefresco() {
+    javax.swing.Timer timer = new javax.swing.Timer(3000, e -> actualizarBarraEstado());
+    timer.start();
+}
     private void btnAñadirTornero1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirTornero1ActionPerformed
           DialogoTorneo dialogo = new DialogoTorneo(this, true);
 
@@ -944,6 +979,10 @@ private void cargarInscripciones() {
         }
     }
     }//GEN-LAST:event_btnQuitarInscripcionActionPerformed
+
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -1066,29 +1105,17 @@ private void cargarInscripciones() {
             filtrarInscripciones();
         }
     });
+    configurarExtras();
     }
     private void actualizarBarraEstado() {
     int numEquipos = equipoDAO.listar().size();
     int numTorneos = torneoDAO.listar().size();
     int numInscripciones = inscripcionDAO.listar().size();
     // Si tienes EstadisticasDAO con métodos propios, cámbialos aquí
+    String filtroActivo = "  |  Filtro activo: " + bscEquipos.getText().trim() + bscTorneos.getText().trim() +bscInscripciones.getText().trim();
 
-    String filtroActivo = "";
-    if (!bscEquipos.getText().trim().isEmpty()) {
-        filtroActivo = "  |  Filtro: \"" + bscEquipos.getText().trim() + "\"";
-    } else if (!bscEquipos.getText().trim().isEmpty()) {
-        filtroActivo = "  |  Filtro: \"" + bscEquipos.getText().trim() + "\"";
-    } else if (!bscInscripciones.getText().trim().isEmpty()) {
-        filtroActivo = "  |  Filtro: \"" + bscInscripciones.getText().trim() + "\"";
+    lblEstado.setText("Equipos: " + numEquipos + "  |  Torneos: " + numTorneos + "  |  Inscripciones: " + numInscripciones +filtroActivo);
     }
-
-    lblEstado.setText("Equipos: " + numEquipos
-            + "  |  Torneos: " + numTorneos
-            + "  |  Inscripciones: " + numInscripciones
-            + "  |  Filtro activo: "+filtroActivo);
-}
-    
-    
 
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -1120,6 +1147,12 @@ private void cargarInscripciones() {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenu jMenu3;
+    private javax.swing.JMenu jMenu4;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
