@@ -79,43 +79,78 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jTabbedPane1 = new javax.swing.JTabbedPane();
         JPEquipos = new javax.swing.JPanel();
+        PanelBusqueda = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        bscEquipos = new javax.swing.JTextField();
         TablasEquiposJugadores = new javax.swing.JSplitPane();
         PanelEquipos = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblEquipos = new javax.swing.JTable();
+        btnAñadirEquipo = new javax.swing.JButton();
+        btnEditarEquipo = new javax.swing.JButton();
+        btnQuitarEquipo = new javax.swing.JButton();
         PanelJugadores = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         jScrollPane4 = new javax.swing.JScrollPane();
         tblJugadores = new javax.swing.JTable();
-        btnAñadirEquipo = new javax.swing.JButton();
-        btnEditarEquipo = new javax.swing.JButton();
-        btnQuitarEquipo = new javax.swing.JButton();
-        PanelBusqueda = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        bscEquipos = new javax.swing.JTextField();
+        btnEditarJugador = new javax.swing.JButton();
+        btnAñadirJugador = new javax.swing.JButton();
+        btnQuitarJugador = new javax.swing.JButton();
         JPTorneos = new javax.swing.JPanel();
-        PanelBusqueda1 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
+        PanelBusqueda3 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
         bscTorneos = new javax.swing.JTextField();
+        jPanel1 = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
         tblTorneos = new javax.swing.JTable();
+        btnEditarTorneo1 = new javax.swing.JButton();
+        btnAñadirTornero1 = new javax.swing.JButton();
+        btnQuitarTorneo1 = new javax.swing.JButton();
         JPInscripcion = new javax.swing.JPanel();
+        PanelBusqueda4 = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        bscInscripciones = new javax.swing.JTextField();
+        jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblInscripciones = new javax.swing.JTable();
-        PanelBusqueda2 = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
-        bscInscripciones = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        btnAñadirTornero = new javax.swing.JButton();
-        btnEditarTorneo = new javax.swing.JButton();
-        btnQuitarTorneo = new javax.swing.JButton();
+        btnEditarInscripcion = new javax.swing.JButton();
+        btnAñadirInscripcion = new javax.swing.JButton();
+        btnQuitarInscripcion = new javax.swing.JButton();
 
         FormListener formListener = new FormListener();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        JPEquipos.setAutoscrolls(true);
+
+        jLabel1.setText("Buscar por nombre:");
+
+        bscEquipos.addActionListener(formListener);
+
+        javax.swing.GroupLayout PanelBusquedaLayout = new javax.swing.GroupLayout(PanelBusqueda);
+        PanelBusqueda.setLayout(PanelBusquedaLayout);
+        PanelBusquedaLayout.setHorizontalGroup(
+            PanelBusquedaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelBusquedaLayout.createSequentialGroup()
+                .addGap(61, 61, 61)
+                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(27, 27, 27)
+                .addComponent(bscEquipos, javax.swing.GroupLayout.PREFERRED_SIZE, 404, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(234, 234, 234))
+        );
+        PanelBusquedaLayout.setVerticalGroup(
+            PanelBusquedaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelBusquedaLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(PanelBusquedaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(bscEquipos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1)))
+        );
+
         TablasEquiposJugadores.setDividerLocation(220);
         TablasEquiposJugadores.setOrientation(javax.swing.JSplitPane.VERTICAL_SPLIT);
+
+        jScrollPane2.setAutoscrolls(true);
 
         tblEquipos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -130,21 +165,44 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(tblEquipos);
 
+        btnAñadirEquipo.setText("Añadir");
+        btnAñadirEquipo.setBorder(null);
+        btnAñadirEquipo.addActionListener(formListener);
+
+        btnEditarEquipo.setText("Editar");
+        btnEditarEquipo.setBorder(null);
+        btnEditarEquipo.addActionListener(formListener);
+
+        btnQuitarEquipo.setText("Quitar");
+        btnQuitarEquipo.setBorder(null);
+        btnQuitarEquipo.addActionListener(formListener);
+
         javax.swing.GroupLayout PanelEquiposLayout = new javax.swing.GroupLayout(PanelEquipos);
         PanelEquipos.setLayout(PanelEquiposLayout);
         PanelEquiposLayout.setHorizontalGroup(
             PanelEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelEquiposLayout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 766, Short.MAX_VALUE)
-                .addContainerGap())
+                .addGap(28, 28, 28)
+                .addGroup(PanelEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(PanelEquiposLayout.createSequentialGroup()
+                        .addComponent(btnAñadirEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnEditarEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnQuitarEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 557, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
         PanelEquiposLayout.setVerticalGroup(
             PanelEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelEquiposLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 175, Short.MAX_VALUE)
+                .addGap(12, 12, 12)
+                .addGroup(PanelEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnAñadirEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnQuitarEquipo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnEditarEquipo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         TablasEquiposJugadores.setTopComponent(PanelEquipos);
@@ -166,119 +224,107 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ));
         jScrollPane4.setViewportView(tblJugadores);
 
-        btnAñadirEquipo.setText("Añadir");
-        btnAñadirEquipo.addActionListener(formListener);
+        btnEditarJugador.setText("Editar");
+        btnEditarJugador.setBorder(null);
+        btnEditarJugador.addActionListener(formListener);
 
-        btnEditarEquipo.setText("Editar");
-        btnEditarEquipo.addActionListener(formListener);
+        btnAñadirJugador.setText("Añadir");
+        btnAñadirJugador.setBorder(null);
+        btnAñadirJugador.addActionListener(formListener);
 
-        btnQuitarEquipo.setText("Quitar");
-        btnQuitarEquipo.addActionListener(formListener);
+        btnQuitarJugador.setText("Quitar");
+        btnQuitarJugador.setBorder(null);
+        btnQuitarJugador.addActionListener(formListener);
 
         javax.swing.GroupLayout PanelJugadoresLayout = new javax.swing.GroupLayout(PanelJugadores);
         PanelJugadores.setLayout(PanelJugadoresLayout);
         PanelJugadoresLayout.setHorizontalGroup(
             PanelJugadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 794, Short.MAX_VALUE)
             .addGroup(PanelJugadoresLayout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(PanelJugadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(PanelJugadoresLayout.createSequentialGroup()
-                        .addComponent(btnAñadirEquipo)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnEditarEquipo)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnQuitarEquipo)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(41, 41, 41)
+                        .addGroup(PanelJugadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(PanelJugadoresLayout.createSequentialGroup()
+                                .addComponent(btnAñadirJugador, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnEditarJugador, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnQuitarJugador, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 518, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(PanelJugadoresLayout.createSequentialGroup()
+                        .addGap(50, 50, 50)
+                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(52, Short.MAX_VALUE))
         );
         PanelJugadoresLayout.setVerticalGroup(
             PanelJugadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelJugadoresLayout.createSequentialGroup()
-                .addGap(12, 12, 12)
-                .addGroup(PanelJugadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnAñadirEquipo)
-                    .addComponent(btnEditarEquipo)
-                    .addComponent(btnQuitarEquipo))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addContainerGap()
                 .addComponent(jLabel4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGroup(PanelJugadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelJugadoresLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnEditarJugador, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnQuitarJugador, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnAñadirJugador, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(152, 152, 152))
         );
 
         TablasEquiposJugadores.setRightComponent(PanelJugadores);
-
-        jLabel1.setText("Buscar por nombre:");
-
-        bscEquipos.addActionListener(formListener);
-
-        javax.swing.GroupLayout PanelBusquedaLayout = new javax.swing.GroupLayout(PanelBusqueda);
-        PanelBusqueda.setLayout(PanelBusquedaLayout);
-        PanelBusquedaLayout.setHorizontalGroup(
-            PanelBusquedaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelBusquedaLayout.createSequentialGroup()
-                .addGap(41, 41, 41)
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(bscEquipos, javax.swing.GroupLayout.PREFERRED_SIZE, 640, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(39, 39, 39))
-        );
-        PanelBusquedaLayout.setVerticalGroup(
-            PanelBusquedaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelBusquedaLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(PanelBusquedaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(bscEquipos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1)))
-        );
 
         javax.swing.GroupLayout JPEquiposLayout = new javax.swing.GroupLayout(JPEquipos);
         JPEquipos.setLayout(JPEquiposLayout);
         JPEquiposLayout.setHorizontalGroup(
             JPEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(PanelBusqueda, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(JPEquiposLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(PanelBusqueda, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(16, 16, 16))
             .addGroup(JPEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, JPEquiposLayout.createSequentialGroup()
-                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(TablasEquiposJugadores, javax.swing.GroupLayout.PREFERRED_SIZE, 794, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addContainerGap(29, Short.MAX_VALUE)
+                    .addComponent(TablasEquiposJugadores, javax.swing.GroupLayout.PREFERRED_SIZE, 611, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(212, Short.MAX_VALUE)))
         );
         JPEquiposLayout.setVerticalGroup(
             JPEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(JPEquiposLayout.createSequentialGroup()
                 .addComponent(PanelBusqueda, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(489, Short.MAX_VALUE))
+                .addContainerGap(452, Short.MAX_VALUE))
             .addGroup(JPEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, JPEquiposLayout.createSequentialGroup()
-                    .addGap(0, 35, Short.MAX_VALUE)
-                    .addComponent(TablasEquiposJugadores, javax.swing.GroupLayout.PREFERRED_SIZE, 478, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(TablasEquiposJugadores, javax.swing.GroupLayout.PREFERRED_SIZE, 399, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(79, 79, 79)))
         );
 
         jTabbedPane1.addTab("Equipos", JPEquipos);
 
-        jLabel5.setText("Buscar:");
+        jLabel2.setText("Buscar por nombre:");
 
         bscTorneos.addActionListener(formListener);
 
-        javax.swing.GroupLayout PanelBusqueda1Layout = new javax.swing.GroupLayout(PanelBusqueda1);
-        PanelBusqueda1.setLayout(PanelBusqueda1Layout);
-        PanelBusqueda1Layout.setHorizontalGroup(
-            PanelBusqueda1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelBusqueda1Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
-                .addComponent(bscTorneos, javax.swing.GroupLayout.PREFERRED_SIZE, 716, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(39, 39, 39))
+        javax.swing.GroupLayout PanelBusqueda3Layout = new javax.swing.GroupLayout(PanelBusqueda3);
+        PanelBusqueda3.setLayout(PanelBusqueda3Layout);
+        PanelBusqueda3Layout.setHorizontalGroup(
+            PanelBusqueda3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelBusqueda3Layout.createSequentialGroup()
+                .addGap(57, 57, 57)
+                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(bscTorneos, javax.swing.GroupLayout.PREFERRED_SIZE, 433, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(19, 19, 19))
         );
-        PanelBusqueda1Layout.setVerticalGroup(
-            PanelBusqueda1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelBusqueda1Layout.createSequentialGroup()
+        PanelBusqueda3Layout.setVerticalGroup(
+            PanelBusqueda3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelBusqueda3Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(PanelBusqueda1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(PanelBusqueda3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(bscTorneos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5)))
+                    .addComponent(jLabel2)))
         );
 
         tblTorneos.setModel(new javax.swing.table.DefaultTableModel(
@@ -294,26 +340,96 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ));
         jScrollPane3.setViewportView(tblTorneos);
 
+        btnEditarTorneo1.setText("Editar");
+        btnEditarTorneo1.setBorder(null);
+        btnEditarTorneo1.addActionListener(formListener);
+
+        btnAñadirTornero1.setText("Añadir");
+        btnAñadirTornero1.setBorder(null);
+        btnAñadirTornero1.addActionListener(formListener);
+
+        btnQuitarTorneo1.setText("Quitar");
+        btnQuitarTorneo1.setBorder(null);
+        btnQuitarTorneo1.addActionListener(formListener);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 565, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnAñadirTornero1, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnEditarTorneo1, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnQuitarTorneo1, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnEditarTorneo1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnQuitarTorneo1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnAñadirTornero1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(17, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout JPTorneosLayout = new javax.swing.GroupLayout(JPTorneos);
         JPTorneos.setLayout(JPTorneosLayout);
         JPTorneosLayout.setHorizontalGroup(
             JPTorneosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(PanelBusqueda1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(JPTorneosLayout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 795, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(38, 38, 38)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(36, Short.MAX_VALUE))
+            .addGroup(JPTorneosLayout.createSequentialGroup()
+                .addComponent(PanelBusqueda3, javax.swing.GroupLayout.PREFERRED_SIZE, 618, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         JPTorneosLayout.setVerticalGroup(
             JPTorneosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(JPTorneosLayout.createSequentialGroup()
-                .addComponent(PanelBusqueda1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap()
+                .addComponent(PanelBusqueda3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 469, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
         jTabbedPane1.addTab("Torneos", JPTorneos);
+
+        jLabel5.setText("Buscar por nombre:");
+
+        bscInscripciones.addActionListener(formListener);
+
+        javax.swing.GroupLayout PanelBusqueda4Layout = new javax.swing.GroupLayout(PanelBusqueda4);
+        PanelBusqueda4.setLayout(PanelBusqueda4Layout);
+        PanelBusqueda4Layout.setHorizontalGroup(
+            PanelBusqueda4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelBusqueda4Layout.createSequentialGroup()
+                .addGap(58, 58, 58)
+                .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(bscInscripciones, javax.swing.GroupLayout.PREFERRED_SIZE, 415, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(241, 241, 241))
+        );
+        PanelBusqueda4Layout.setVerticalGroup(
+            PanelBusqueda4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(PanelBusqueda4Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(PanelBusqueda4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(bscInscripciones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5)))
+        );
 
         tblInscripciones.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -328,96 +444,82 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblInscripciones);
 
-        jLabel6.setText("Buscar:");
+        btnEditarInscripcion.setText("Editar");
+        btnEditarInscripcion.setBorder(null);
+        btnEditarInscripcion.addActionListener(formListener);
 
-        bscInscripciones.addActionListener(formListener);
+        btnAñadirInscripcion.setText("Añadir");
+        btnAñadirInscripcion.setBorder(null);
+        btnAñadirInscripcion.addActionListener(formListener);
 
-        javax.swing.GroupLayout PanelBusqueda2Layout = new javax.swing.GroupLayout(PanelBusqueda2);
-        PanelBusqueda2.setLayout(PanelBusqueda2Layout);
-        PanelBusqueda2Layout.setHorizontalGroup(
-            PanelBusqueda2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelBusqueda2Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
-                .addComponent(bscInscripciones, javax.swing.GroupLayout.PREFERRED_SIZE, 716, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(39, 39, 39))
-        );
-        PanelBusqueda2Layout.setVerticalGroup(
-            PanelBusqueda2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelBusqueda2Layout.createSequentialGroup()
+        btnQuitarInscripcion.setText("Quitar");
+        btnQuitarInscripcion.setBorder(null);
+        btnQuitarInscripcion.addActionListener(formListener);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(PanelBusqueda2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(bscInscripciones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel6)))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 560, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnAñadirInscripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnEditarInscripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnQuitarInscripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btnEditarInscripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnQuitarInscripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnAñadirInscripcion, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(11, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout JPInscripcionLayout = new javax.swing.GroupLayout(JPInscripcion);
         JPInscripcion.setLayout(JPInscripcionLayout);
         JPInscripcionLayout.setHorizontalGroup(
             JPInscripcionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(PanelBusqueda2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(JPInscripcionLayout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 793, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap()
+                .addComponent(PanelBusqueda4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+            .addGroup(JPInscripcionLayout.createSequentialGroup()
+                .addGap(37, 37, 37)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         JPInscripcionLayout.setVerticalGroup(
             JPInscripcionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, JPInscripcionLayout.createSequentialGroup()
-                .addComponent(PanelBusqueda2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(PanelBusqueda4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 469, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(67, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Inscripciones", JPInscripcion);
-
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel3.setText("Estado");
-        jLabel3.setPreferredSize(new java.awt.Dimension(37, 20));
-
-        btnAñadirTornero.setText("Añadir");
-        btnAñadirTornero.setBorder(null);
-        btnAñadirTornero.addActionListener(formListener);
-
-        btnEditarTorneo.setText("Editar");
-        btnEditarTorneo.setBorder(null);
-        btnEditarTorneo.addActionListener(formListener);
-
-        btnQuitarTorneo.setText("Quitar");
-        btnQuitarTorneo.setBorder(null);
-        btnQuitarTorneo.addActionListener(formListener);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jTabbedPane1)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnAñadirTornero, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnEditarTorneo, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnQuitarTorneo, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 651, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 548, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnAñadirTornero, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnEditarTorneo, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnQuitarTorneo, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(26, 26, 26)
-                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jTabbedPane1)
         );
 
         pack();
@@ -437,6 +539,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             else if (evt.getSource() == btnQuitarEquipo) {
                 VentanaPrincipal.this.btnQuitarEquipoActionPerformed(evt);
             }
+            else if (evt.getSource() == btnEditarJugador) {
+                VentanaPrincipal.this.btnEditarJugadorActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnAñadirJugador) {
+                VentanaPrincipal.this.btnAñadirJugadorActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnQuitarJugador) {
+                VentanaPrincipal.this.btnQuitarJugadorActionPerformed(evt);
+            }
             else if (evt.getSource() == bscEquipos) {
                 VentanaPrincipal.this.bscEquiposActionPerformed(evt);
             }
@@ -446,14 +557,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             else if (evt.getSource() == bscInscripciones) {
                 VentanaPrincipal.this.bscInscripcionesActionPerformed(evt);
             }
-            else if (evt.getSource() == btnAñadirTornero) {
-                VentanaPrincipal.this.btnAñadirTorneroActionPerformed(evt);
+            else if (evt.getSource() == btnEditarTorneo1) {
+                VentanaPrincipal.this.btnEditarTorneo1ActionPerformed(evt);
             }
-            else if (evt.getSource() == btnEditarTorneo) {
-                VentanaPrincipal.this.btnEditarTorneoActionPerformed(evt);
+            else if (evt.getSource() == btnAñadirTornero1) {
+                VentanaPrincipal.this.btnAñadirTornero1ActionPerformed(evt);
             }
-            else if (evt.getSource() == btnQuitarTorneo) {
-                VentanaPrincipal.this.btnQuitarTorneoActionPerformed(evt);
+            else if (evt.getSource() == btnQuitarTorneo1) {
+                VentanaPrincipal.this.btnQuitarTorneo1ActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnEditarInscripcion) {
+                VentanaPrincipal.this.btnEditarInscripcionActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnAñadirInscripcion) {
+                VentanaPrincipal.this.btnAñadirInscripcionActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnQuitarInscripcion) {
+                VentanaPrincipal.this.btnQuitarInscripcionActionPerformed(evt);
             }
         }
     }// </editor-fold>//GEN-END:initComponents
@@ -497,11 +617,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     buscadores();
     }
     
-    private void bscEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bscEquiposActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_bscEquiposActionPerformed
-
-    private void btnEditarTorneoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarTorneoActionPerformed
+    private void btnEditarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarJugadorActionPerformed
       int fila = tblJugadores.getSelectedRow();
 
     if (fila == -1) {
@@ -519,9 +635,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     dialogo.setVisible(true);
 
     cargarJugadores(jugador.getEquipoId());
-    }//GEN-LAST:event_btnEditarTorneoActionPerformed
+    }//GEN-LAST:event_btnEditarJugadorActionPerformed
 
-    private void btnQuitarTorneoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarTorneoActionPerformed
+    private void btnQuitarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarJugadorActionPerformed
         int fila = tblJugadores.getSelectedRow();
 
     if (fila == -1) {
@@ -551,9 +667,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Error");
         }
     }
-    }//GEN-LAST:event_btnQuitarTorneoActionPerformed
+    }//GEN-LAST:event_btnQuitarJugadorActionPerformed
 
-    private void btnAñadirTorneroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirTorneroActionPerformed
+    private void btnAñadirJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirJugadorActionPerformed
           int fila = tblEquipos.getSelectedRow();
 
     if (fila == -1) {
@@ -569,7 +685,70 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     dialogo.setVisible(true);
 
     cargarJugadores(idEquipo);
-    }//GEN-LAST:event_btnAñadirTorneroActionPerformed
+    }//GEN-LAST:event_btnAñadirJugadorActionPerformed
+
+    private void bscEquiposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bscEquiposActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_bscEquiposActionPerformed
+
+    private void btnQuitarEquipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarEquipoActionPerformed
+        int fila = tblEquipos.getSelectedRow();
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona un equipo");
+            return;
+        }
+
+        int idEquipo = (int) tblEquipos.getValueAt(fila, 0);
+
+        int confirmar = JOptionPane.showConfirmDialog(
+            this,
+            "Quieres eliminar este equipo?",
+            "Confirmar",
+            JOptionPane.YES_NO_OPTION
+        );
+
+        if (confirmar == JOptionPane.YES_OPTION) {
+
+            boolean resultado = equipoDAO.eliminar(idEquipo);
+
+            if (resultado == true) {
+                JOptionPane.showMessageDialog(this, "Equipo eliminado");
+                equipoModel.setDatos(equipoDAO.listar());
+            } else {
+                JOptionPane.showMessageDialog(this, "Error");
+            }
+        }
+    }//GEN-LAST:event_btnQuitarEquipoActionPerformed
+
+    private void btnEditarEquipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarEquipoActionPerformed
+        int fila = tblEquipos.getSelectedRow();
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona un equipo");
+            return;
+        }
+
+        int idEquipo = (int) tblEquipos.getValueAt(fila, 0);
+
+        Equipo equipo = equipoDAO.obtener(idEquipo);
+
+        DialogoEquipo dialogo = new DialogoEquipo(this, true, equipo);
+
+        dialogo.setLocationRelativeTo(this);
+        dialogo.setVisible(true);
+
+        equipoModel.setDatos(equipoDAO.listar());
+    }//GEN-LAST:event_btnEditarEquipoActionPerformed
+
+    private void btnAñadirEquipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirEquipoActionPerformed
+        DialogoEquipo dialogo = new DialogoEquipo(this, true);
+
+        dialogo.setLocationRelativeTo(this);
+        dialogo.setVisible(true);
+
+        equipoModel.setDatos(equipoDAO.listar());
+    }//GEN-LAST:event_btnAñadirEquipoActionPerformed
 
     private void bscTorneosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bscTorneosActionPerformed
         // TODO add your handling code here:
@@ -579,64 +758,29 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_bscInscripcionesActionPerformed
 
-    private void btnAñadirEquipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirEquipoActionPerformed
-         DialogoEquipo dialogo = new DialogoEquipo(this, true);
+    private void btnEditarTorneo1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarTorneo1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnEditarTorneo1ActionPerformed
 
-    dialogo.setLocationRelativeTo(this);
-    dialogo.setVisible(true);
+    private void btnAñadirTornero1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirTornero1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAñadirTornero1ActionPerformed
 
-    equipoModel.setDatos(equipoDAO.listar());
-    }//GEN-LAST:event_btnAñadirEquipoActionPerformed
+    private void btnQuitarTorneo1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarTorneo1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnQuitarTorneo1ActionPerformed
 
-    private void btnEditarEquipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarEquipoActionPerformed
-       int fila = tblEquipos.getSelectedRow();
+    private void btnEditarInscripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarInscripcionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnEditarInscripcionActionPerformed
 
-    if (fila == -1) {
-        JOptionPane.showMessageDialog(this, "Selecciona un equipo");
-        return;
-    }
+    private void btnAñadirInscripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirInscripcionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAñadirInscripcionActionPerformed
 
-    int idEquipo = (int) tblEquipos.getValueAt(fila, 0);
-
-    Equipo equipo = equipoDAO.obtener(idEquipo);
-
-    DialogoEquipo dialogo = new DialogoEquipo(this, true, equipo);
-
-    dialogo.setLocationRelativeTo(this);
-    dialogo.setVisible(true);
-
-    equipoModel.setDatos(equipoDAO.listar());
-    }//GEN-LAST:event_btnEditarEquipoActionPerformed
-
-    private void btnQuitarEquipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarEquipoActionPerformed
-       int fila = tblEquipos.getSelectedRow();
-
-    if (fila == -1) {
-        JOptionPane.showMessageDialog(this, "Selecciona un equipo");
-        return;
-    }
-
-    int idEquipo = (int) tblEquipos.getValueAt(fila, 0);
-
-    int confirmar = JOptionPane.showConfirmDialog(
-            this,
-            "Quieres eliminar este equipo?",
-            "Confirmar",
-            JOptionPane.YES_NO_OPTION
-    );
-
-    if (confirmar == JOptionPane.YES_OPTION) {
-
-        boolean resultado = equipoDAO.eliminar(idEquipo);
-
-        if (resultado == true) {
-            JOptionPane.showMessageDialog(this, "Equipo eliminado");
-            equipoModel.setDatos(equipoDAO.listar());
-        } else {
-            JOptionPane.showMessageDialog(this, "Error");
-        }
-    }
-    }//GEN-LAST:event_btnQuitarEquipoActionPerformed
+    private void btnQuitarInscripcionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarInscripcionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnQuitarInscripcionActionPerformed
 
     /**
      * @param args the command line arguments
@@ -768,8 +912,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel JPInscripcion;
     private javax.swing.JPanel JPTorneos;
     private javax.swing.JPanel PanelBusqueda;
-    private javax.swing.JPanel PanelBusqueda1;
-    private javax.swing.JPanel PanelBusqueda2;
+    private javax.swing.JPanel PanelBusqueda3;
+    private javax.swing.JPanel PanelBusqueda4;
     private javax.swing.JPanel PanelEquipos;
     private javax.swing.JPanel PanelJugadores;
     private javax.swing.JSplitPane TablasEquiposJugadores;
@@ -777,16 +921,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JTextField bscInscripciones;
     private javax.swing.JTextField bscTorneos;
     private javax.swing.JButton btnAñadirEquipo;
-    private javax.swing.JButton btnAñadirTornero;
+    private javax.swing.JButton btnAñadirInscripcion;
+    private javax.swing.JButton btnAñadirJugador;
+    private javax.swing.JButton btnAñadirTornero1;
     private javax.swing.JButton btnEditarEquipo;
-    private javax.swing.JButton btnEditarTorneo;
+    private javax.swing.JButton btnEditarInscripcion;
+    private javax.swing.JButton btnEditarJugador;
+    private javax.swing.JButton btnEditarTorneo1;
     private javax.swing.JButton btnQuitarEquipo;
-    private javax.swing.JButton btnQuitarTorneo;
+    private javax.swing.JButton btnQuitarInscripcion;
+    private javax.swing.JButton btnQuitarJugador;
+    private javax.swing.JButton btnQuitarTorneo1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
