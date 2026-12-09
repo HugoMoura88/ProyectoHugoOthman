@@ -35,6 +35,7 @@ import es.izquierdofp.tourneymanager.ui.DialogoInscripcion;
  * @author 2DAM
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
+    private boolean temaOscuro = false;
     private EquipoDAO equipoDAO = new EquipoDAO();
     private TorneoDAO torneoDAO = new TorneoDAO();
     private InscripcionDAO inscripcionDAO = new InscripcionDAO();
@@ -54,9 +55,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      * Creates new form VentanaPrincipal
      */
     public VentanaPrincipal() {
-       DatabaseManager.inicializar();
+    DatabaseManager.inicializar();
     initComponents();
     configurarVentana();
+    configurarExtras();
+    }
+    private void configurarExtras() {
+    actualizarBarraEstado();
     }
     private void cargarJugadores(int idEquipo) {
 
@@ -144,12 +149,18 @@ private void cargarInscripciones() {
         btnEditarInscripcion = new javax.swing.JButton();
         btnAñadirInscripcion = new javax.swing.JButton();
         btnQuitarInscripcion = new javax.swing.JButton();
+        jPanel3 = new javax.swing.JPanel();
+        lblEstado = new javax.swing.JLabel();
 
         FormListener formListener = new FormListener();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jTabbedPane1.setTabLayoutPolicy(javax.swing.JTabbedPane.SCROLL_TAB_LAYOUT);
+
         JPEquipos.setAutoscrolls(true);
+
+        PanelBusqueda.setFocusable(false);
 
         jLabel1.setText("Buscar por nombre:");
 
@@ -224,8 +235,9 @@ private void cargarInscripciones() {
         PanelEquiposLayout.setVerticalGroup(
             PanelEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelEquiposLayout.createSequentialGroup()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 175, Short.MAX_VALUE)
-                .addGap(12, 12, 12)
+                .addGap(32, 32, 32)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(PanelEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnAñadirEquipo, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnQuitarEquipo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -309,7 +321,7 @@ private void cargarInscripciones() {
             JPEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(JPEquiposLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(PanelBusqueda, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(PanelBusqueda, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16))
             .addGroup(JPEquiposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, JPEquiposLayout.createSequentialGroup()
@@ -343,8 +355,8 @@ private void cargarInscripciones() {
                 .addGap(57, 57, 57)
                 .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(bscTorneos, javax.swing.GroupLayout.PREFERRED_SIZE, 433, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(19, 19, 19))
+                .addComponent(bscTorneos, javax.swing.GroupLayout.PREFERRED_SIZE, 413, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(39, 39, 39))
         );
         PanelBusqueda3Layout.setVerticalGroup(
             PanelBusqueda3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -401,14 +413,14 @@ private void cargarInscripciones() {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(btnEditarTorneo1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(btnQuitarTorneo1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(btnAñadirTornero1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout JPTorneosLayout = new javax.swing.GroupLayout(JPTorneos);
@@ -416,21 +428,22 @@ private void cargarInscripciones() {
         JPTorneosLayout.setHorizontalGroup(
             JPTorneosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(JPTorneosLayout.createSequentialGroup()
-                .addGap(38, 38, 38)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(36, Short.MAX_VALUE))
-            .addGroup(JPTorneosLayout.createSequentialGroup()
-                .addComponent(PanelBusqueda3, javax.swing.GroupLayout.PREFERRED_SIZE, 618, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGroup(JPTorneosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(JPTorneosLayout.createSequentialGroup()
+                        .addGap(38, 38, 38)
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(JPTorneosLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(PanelBusqueda3, javax.swing.GroupLayout.PREFERRED_SIZE, 618, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
         JPTorneosLayout.setVerticalGroup(
             JPTorneosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(JPTorneosLayout.createSequentialGroup()
-                .addContainerGap()
                 .addComponent(PanelBusqueda3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 365, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(25, 25, 25))
         );
 
         jTabbedPane1.addTab("Torneos", JPTorneos);
@@ -534,20 +547,47 @@ private void cargarInscripciones() {
                 .addComponent(PanelBusqueda4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(67, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Inscripciones", JPInscripcion);
+
+        lblEstado.setText("Estado:");
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblEstado)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(lblEstado)
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 651, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 651, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jTabbedPane1)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -579,18 +619,6 @@ private void cargarInscripciones() {
             else if (evt.getSource() == btnQuitarJugador) {
                 VentanaPrincipal.this.btnQuitarJugadorActionPerformed(evt);
             }
-            else if (evt.getSource() == bscTorneos) {
-                VentanaPrincipal.this.bscTorneosActionPerformed(evt);
-            }
-            else if (evt.getSource() == btnEditarTorneo1) {
-                VentanaPrincipal.this.btnEditarTorneo1ActionPerformed(evt);
-            }
-            else if (evt.getSource() == btnAñadirTornero1) {
-                VentanaPrincipal.this.btnAñadirTornero1ActionPerformed(evt);
-            }
-            else if (evt.getSource() == btnQuitarTorneo1) {
-                VentanaPrincipal.this.btnQuitarTorneo1ActionPerformed(evt);
-            }
             else if (evt.getSource() == bscInscripciones) {
                 VentanaPrincipal.this.bscInscripcionesActionPerformed(evt);
             }
@@ -602,6 +630,18 @@ private void cargarInscripciones() {
             }
             else if (evt.getSource() == btnQuitarInscripcion) {
                 VentanaPrincipal.this.btnQuitarInscripcionActionPerformed(evt);
+            }
+            else if (evt.getSource() == bscTorneos) {
+                VentanaPrincipal.this.bscTorneosActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnEditarTorneo1) {
+                VentanaPrincipal.this.btnEditarTorneo1ActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnAñadirTornero1) {
+                VentanaPrincipal.this.btnAñadirTornero1ActionPerformed(evt);
+            }
+            else if (evt.getSource() == btnQuitarTorneo1) {
+                VentanaPrincipal.this.btnQuitarTorneo1ActionPerformed(evt);
             }
         }
     }// </editor-fold>//GEN-END:initComponents
@@ -1026,10 +1066,31 @@ private void cargarInscripciones() {
             filtrarInscripciones();
         }
     });
-    
-    
-    
+    }
+    private void actualizarBarraEstado() {
+    int numEquipos = equipoDAO.listar().size();
+    int numTorneos = torneoDAO.listar().size();
+    int numInscripciones = inscripcionDAO.listar().size();
+    // Si tienes EstadisticasDAO con métodos propios, cámbialos aquí
+
+    String filtroActivo = "";
+    if (!bscEquipos.getText().trim().isEmpty()) {
+        filtroActivo = "  |  Filtro: \"" + bscEquipos.getText().trim() + "\"";
+    } else if (!bscEquipos.getText().trim().isEmpty()) {
+        filtroActivo = "  |  Filtro: \"" + bscEquipos.getText().trim() + "\"";
+    } else if (!bscInscripciones.getText().trim().isEmpty()) {
+        filtroActivo = "  |  Filtro: \"" + bscInscripciones.getText().trim() + "\"";
+    }
+
+    lblEstado.setText("Equipos: " + numEquipos
+            + "  |  Torneos: " + numTorneos
+            + "  |  Inscripciones: " + numInscripciones
+            + "  |  Filtro activo: "+filtroActivo);
 }
+    
+    
+
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel JPEquipos;
     private javax.swing.JPanel JPInscripcion;
@@ -1061,11 +1122,13 @@ private void cargarInscripciones() {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JLabel lblEstado;
     private javax.swing.JTable tblEquipos;
     private javax.swing.JTable tblInscripciones;
     private javax.swing.JTable tblJugadores;
