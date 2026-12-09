@@ -35,6 +35,7 @@ import es.izquierdofp.tourneymanager.ui.DialogoInscripcion;
  * @author 2DAM
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
+    
     private boolean temaOscuro = false;
     private EquipoDAO equipoDAO = new EquipoDAO();
     private TorneoDAO torneoDAO = new TorneoDAO();
@@ -157,9 +158,17 @@ private void cargarInscripciones() {
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
+        jMenuItem2 = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
+        jMenuItem3 = new javax.swing.JMenuItem();
+        jMenuItem5 = new javax.swing.JMenuItem();
+        jMenuItem4 = new javax.swing.JMenuItem();
+        jMenuItem6 = new javax.swing.JMenuItem();
         jMenu3 = new javax.swing.JMenu();
+        teClaro = new javax.swing.JMenuItem();
+        teOscuro = new javax.swing.JMenuItem();
         jMenu4 = new javax.swing.JMenu();
+        jMenuItem9 = new javax.swing.JMenuItem();
 
         FormListener formListener = new FormListener();
 
@@ -579,19 +588,59 @@ private void cargarInscripciones() {
 
         jMenu1.setText("Archivo");
 
-        jMenuItem1.setText("Exportar csv");
+        jMenuItem1.setText("Exportar CSV");
         jMenuItem1.addActionListener(formListener);
         jMenu1.add(jMenuItem1);
+
+        jMenuItem2.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        jMenuItem2.setText("Salir");
+        jMenuItem2.addActionListener(formListener);
+        jMenu1.add(jMenuItem2);
 
         jMenuBar1.add(jMenu1);
 
         jMenu2.setText("Edicion");
+
+        jMenuItem3.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        jMenuItem3.setText("Nuevo");
+        jMenuItem3.addActionListener(formListener);
+        jMenu2.add(jMenuItem3);
+
+        jMenuItem5.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        jMenuItem5.setText("Editar");
+        jMenuItem5.addActionListener(formListener);
+        jMenu2.add(jMenuItem5);
+
+        jMenuItem4.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
+        jMenuItem4.setText("Eliminar");
+        jMenuItem4.addActionListener(formListener);
+        jMenu2.add(jMenuItem4);
+
+        jMenuItem6.setText("Catalogos");
+        jMenuItem6.addActionListener(formListener);
+        jMenu2.add(jMenuItem6);
+
         jMenuBar1.add(jMenu2);
 
         jMenu3.setText("Ver");
+
+        teClaro.setText("Tema claro");
+        teClaro.addActionListener(formListener);
+        jMenu3.add(teClaro);
+
+        teOscuro.setText("Tema oscuro");
+        teOscuro.addActionListener(formListener);
+        jMenu3.add(teOscuro);
+
         jMenuBar1.add(jMenu3);
 
         jMenu4.setText("Ayuda");
+        jMenu4.setVerifyInputWhenFocusTarget(false);
+
+        jMenuItem9.setText("Acerca de");
+        jMenuItem9.addActionListener(formListener);
+        jMenu4.add(jMenuItem9);
+
         jMenuBar1.add(jMenu4);
 
         setJMenuBar(jMenuBar1);
@@ -673,10 +722,35 @@ private void cargarInscripciones() {
             else if (evt.getSource() == jMenuItem1) {
                 VentanaPrincipal.this.jMenuItem1ActionPerformed(evt);
             }
+            else if (evt.getSource() == jMenuItem2) {
+                VentanaPrincipal.this.jMenuItem2ActionPerformed(evt);
+            }
+            else if (evt.getSource() == jMenuItem3) {
+                VentanaPrincipal.this.jMenuItem3ActionPerformed(evt);
+            }
+            else if (evt.getSource() == jMenuItem4) {
+                VentanaPrincipal.this.jMenuItem4ActionPerformed(evt);
+            }
+            else if (evt.getSource() == jMenuItem5) {
+                VentanaPrincipal.this.jMenuItem5ActionPerformed(evt);
+            }
+            else if (evt.getSource() == jMenuItem6) {
+                VentanaPrincipal.this.jMenuItem6ActionPerformed(evt);
+            }
+            else if (evt.getSource() == teClaro) {
+                VentanaPrincipal.this.teClaroActionPerformed(evt);
+            }
+            else if (evt.getSource() == teOscuro) {
+                VentanaPrincipal.this.teOscuroActionPerformed(evt);
+            }
+            else if (evt.getSource() == jMenuItem9) {
+                VentanaPrincipal.this.jMenuItem9ActionPerformed(evt);
+            }
         }
     }// </editor-fold>//GEN-END:initComponents
     
     private void configurarVentana() {
+    aplicarOscuro(false);
             tblTorneos.setModel(torneoModel);
             tblEquipos.setModel(equipoModel);
             tblJugadores.setModel(jugadormodel);
@@ -713,7 +787,6 @@ private void cargarInscripciones() {
         }
     });
     buscadores();
-    configurarExtras();
     }
     
     private void btnEditarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarJugadorActionPerformed
@@ -984,6 +1057,38 @@ private void cargarInscripciones() {
         // TODO add your handling code here:
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
+    private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem2ActionPerformed
+
+    private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem3ActionPerformed
+
+    private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem4ActionPerformed
+
+    private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem5ActionPerformed
+
+    private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem6ActionPerformed
+
+    private void teClaroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teClaroActionPerformed
+        aplicarOscuro(false);
+    }//GEN-LAST:event_teClaroActionPerformed
+
+    private void teOscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teOscuroActionPerformed
+        aplicarOscuro(true);
+    }//GEN-LAST:event_teOscuroActionPerformed
+
+    private void jMenuItem9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem9ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenuItem9ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1116,7 +1221,19 @@ private void cargarInscripciones() {
 
     lblEstado.setText("Equipos: " + numEquipos + "  |  Torneos: " + numTorneos + "  |  Inscripciones: " + numInscripciones +filtroActivo);
     }
+    private void aplicarOscuro(boolean tema) {
+    try {
+        if (tema) {
+            javax.swing.UIManager.setLookAndFeel(new com.formdev.flatlaf.FlatDarkLaf());
+        } else {
+            javax.swing.UIManager.setLookAndFeel(new com.formdev.flatlaf.FlatLightLaf());
+        }
+        javax.swing.SwingUtilities.updateComponentTreeUI(this);
+        this.pack(); // opcional: si ves algún componente un poco apretado al cambiar
+    } catch (Exception ex) {
 
+    }
+}
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel JPEquipos;
@@ -1153,6 +1270,12 @@ private void cargarInscripciones() {
     private javax.swing.JMenu jMenu4;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenuItem jMenuItem3;
+    private javax.swing.JMenuItem jMenuItem4;
+    private javax.swing.JMenuItem jMenuItem5;
+    private javax.swing.JMenuItem jMenuItem6;
+    private javax.swing.JMenuItem jMenuItem9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -1166,5 +1289,7 @@ private void cargarInscripciones() {
     private javax.swing.JTable tblInscripciones;
     private javax.swing.JTable tblJugadores;
     private javax.swing.JTable tblTorneos;
+    private javax.swing.JMenuItem teClaro;
+    private javax.swing.JMenuItem teOscuro;
     // End of variables declaration//GEN-END:variables
 }
