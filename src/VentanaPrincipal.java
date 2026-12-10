@@ -61,7 +61,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     iniciarAutoRefresco();
     DatabaseManager.inicializar();
     initComponents();
-    TablasEquiposJugadores.setResizeWeight(0.45);
     configurarVentana();
     configurarExtras();
     }
@@ -117,6 +116,9 @@ private void cargarInscripciones() {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPopupMenu1 = new javax.swing.JPopupMenu();
+        itpopEditar = new javax.swing.JMenuItem();
+        itpopQuitar = new javax.swing.JMenuItem();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         JPEquipos = new javax.swing.JPanel();
         PanelBusqueda = new javax.swing.JPanel();
@@ -187,6 +189,14 @@ private void cargarInscripciones() {
 
         FormListener formListener = new FormListener();
 
+        itpopEditar.setText("Editar");
+        itpopEditar.addActionListener(formListener);
+        jPopupMenu1.add(itpopEditar);
+
+        itpopQuitar.setText("Eliminar");
+        itpopQuitar.addActionListener(formListener);
+        jPopupMenu1.add(itpopQuitar);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(491, 505));
         setPreferredSize(new java.awt.Dimension(868, 453));
@@ -228,6 +238,9 @@ private void cargarInscripciones() {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblEquipos.setToolTipText("");
+        tblEquipos.setColumnSelectionAllowed(true);
+        tblEquipos.setComponentPopupMenu(jPopupMenu1);
         jScrollPane2.setViewportView(tblEquipos);
 
         PanelEquipos.add(jScrollPane2, java.awt.BorderLayout.CENTER);
@@ -240,7 +253,7 @@ private void cargarInscripciones() {
         btnEditarEquipo.setBorder(null);
         btnEditarEquipo.addActionListener(formListener);
 
-        btnQuitarEquipo.setText("Quitar");
+        btnQuitarEquipo.setText("Eliminar");
         btnQuitarEquipo.setBorder(null);
         btnQuitarEquipo.addActionListener(formListener);
 
@@ -327,6 +340,8 @@ private void cargarInscripciones() {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblJugadores.setColumnSelectionAllowed(true);
+        tblJugadores.setComponentPopupMenu(jPopupMenu1);
         tblJugadores.setPreferredSize(null);
         jScrollPane4.setViewportView(tblJugadores);
 
@@ -342,7 +357,7 @@ private void cargarInscripciones() {
         btnAñadirJugador.setBorder(null);
         btnAñadirJugador.addActionListener(formListener);
 
-        btnQuitarJugador.setText("Quitar");
+        btnQuitarJugador.setText("Eliminar");
         btnQuitarJugador.setBorder(null);
         btnQuitarJugador.addActionListener(formListener);
 
@@ -382,7 +397,7 @@ private void cargarInscripciones() {
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 139, Short.MAX_VALUE)
+            .addGap(0, 135, Short.MAX_VALUE)
         );
 
         PanelJugadores.add(jPanel6, java.awt.BorderLayout.LINE_END);
@@ -397,7 +412,7 @@ private void cargarInscripciones() {
         );
         jPanel7Layout.setVerticalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 139, Short.MAX_VALUE)
+            .addGap(0, 135, Short.MAX_VALUE)
         );
 
         PanelJugadores.add(jPanel7, java.awt.BorderLayout.LINE_START);
@@ -426,6 +441,8 @@ private void cargarInscripciones() {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblTorneos.setColumnSelectionAllowed(true);
+        tblTorneos.setComponentPopupMenu(jPopupMenu1);
         tblTorneos.setMinimumSize(new java.awt.Dimension(20, 20));
         tblTorneos.setPreferredSize(null);
         jScrollPane3.setViewportView(tblTorneos);
@@ -440,7 +457,7 @@ private void cargarInscripciones() {
         btnAñadirTorneo.setBorder(null);
         btnAñadirTorneo.addActionListener(formListener);
 
-        btnQuitarTorneo.setText("Quitar");
+        btnQuitarTorneo.setText("Eliminar");
         btnQuitarTorneo.setBorder(null);
         btnQuitarTorneo.addActionListener(formListener);
 
@@ -537,6 +554,8 @@ private void cargarInscripciones() {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblInscripciones.setColumnSelectionAllowed(true);
+        tblInscripciones.setComponentPopupMenu(jPopupMenu1);
         tblInscripciones.setPreferredSize(null);
         jScrollPane1.setViewportView(tblInscripciones);
 
@@ -552,7 +571,7 @@ private void cargarInscripciones() {
         );
         jPanel13Layout.setVerticalGroup(
             jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 395, Short.MAX_VALUE)
+            .addGap(0, 391, Short.MAX_VALUE)
         );
 
         jPanel2.add(jPanel13, java.awt.BorderLayout.WEST);
@@ -567,7 +586,7 @@ private void cargarInscripciones() {
         );
         jPanel14Layout.setVerticalGroup(
             jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 395, Short.MAX_VALUE)
+            .addGap(0, 391, Short.MAX_VALUE)
         );
 
         jPanel2.add(jPanel14, java.awt.BorderLayout.EAST);
@@ -582,7 +601,7 @@ private void cargarInscripciones() {
         btnAñadirInscripcion.setBorder(null);
         btnAñadirInscripcion.addActionListener(formListener);
 
-        btnQuitarInscripcion.setText("Quitar");
+        btnQuitarInscripcion.setText("Eliminar");
         btnQuitarInscripcion.setBorder(null);
         btnQuitarInscripcion.addActionListener(formListener);
 
@@ -629,6 +648,8 @@ private void cargarInscripciones() {
         jTabbedPane1.addTab("Inscripciones", JPInscripcion);
 
         getContentPane().add(jTabbedPane1, java.awt.BorderLayout.CENTER);
+
+        jPanel3.setPreferredSize(new java.awt.Dimension(868, 20));
 
         lblEstado.setText("Estado");
 
@@ -760,6 +781,12 @@ private void cargarInscripciones() {
             else if (evt.getSource() == bscInscripciones) {
                 VentanaPrincipal.this.bscInscripcionesActionPerformed(evt);
             }
+            else if (evt.getSource() == itpopEditar) {
+                VentanaPrincipal.this.itpopEditarActionPerformed(evt);
+            }
+            else if (evt.getSource() == itpopQuitar) {
+                VentanaPrincipal.this.itpopQuitarActionPerformed(evt);
+            }
             else if (evt.getSource() == teExportar) {
                 VentanaPrincipal.this.teExportarActionPerformed(evt);
             }
@@ -789,7 +816,7 @@ private void cargarInscripciones() {
             }
         }
     }// </editor-fold>//GEN-END:initComponents
-
+    
     private void exportarCSV() {
     javax.swing.JTable tabla = getTablaPestanaActual();
     if (tabla == null) {
@@ -871,8 +898,24 @@ private javax.swing.JTable getTablaPestanaActual() {
     }
 }
     private void configurarVentana() {
-     
-    
+    clickDerecho(tblEquipos, jPopupMenu1);
+    clickDerecho(tblJugadores, jPopupMenu1);
+    clickDerecho(tblTorneos, jPopupMenu1);
+    clickDerecho(tblInscripciones, jPopupMenu1);
+    jTabbedPane1.addChangeListener(e -> limpiarFiltros());
+    tblEquipos.addMouseListener(new java.awt.event.MouseAdapter() {
+    @Override
+    public void mousePressed(java.awt.event.MouseEvent e) {
+        if (javax.swing.SwingUtilities.isRightMouseButton(e)) {
+            int fila = tblEquipos.rowAtPoint(e.getPoint());
+            if (fila >= 0 && fila < tblEquipos.getRowCount()) {
+                tblEquipos.setRowSelectionInterval(fila, fila);
+            } else {
+                tblEquipos.clearSelection();
+            }
+        }
+    }
+});
 
         
     aplicarOscuro(false);
@@ -1072,7 +1115,7 @@ private javax.swing.JTable getTablaPestanaActual() {
     
     }//GEN-LAST:event_btnEditarTorneoActionPerformed
     private void iniciarAutoRefresco() {
-    javax.swing.Timer timer = new javax.swing.Timer(3000, e -> actualizarBarraEstado());
+    javax.swing.Timer timer = new javax.swing.Timer(2000, e -> actualizarBarraEstado());
     timer.start();
 }
     private void btnAñadirTorneoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirTorneoActionPerformed
@@ -1189,7 +1232,7 @@ private javax.swing.JTable getTablaPestanaActual() {
     }
     }//GEN-LAST:event_teSalirActionPerformed
     private void nuevoEnPestanaActual() {
-    int pestana = jTabbedPane1.getSelectedIndex(); // cambia jTabbedPane1 por el nombre de tu pestaña
+    int pestana = jTabbedPane1.getSelectedIndex();
     switch (pestana) {
         case 0:
             btnAñadirEquipo.doClick();
@@ -1202,37 +1245,65 @@ private javax.swing.JTable getTablaPestanaActual() {
             break;
     }
 }
+    
+    private void limpiarFiltros() {
+    if ((bscEquipos != null || bscInscripciones != null || bscTorneos !=null )) {
+        bscEquipos.setText("");
+        bscInscripciones.setText("");
+        bscTorneos.setText("");
+    }
+    cargarTorneos();
+    cargarInscripciones();
+    actualizarBarraEstado();
+}
+    
 
 private void editarEnPestanaActual() {
-    int pestana = jTabbedPane1.getSelectedIndex();
-    switch (pestana) {
-        case 0:
-            btnEditarEquipo.doClick();
-            break;
-        case 1:
-            btnEditarTorneo.doClick();
-            break;
-        case 2:
-            btnEditarJugador.doClick();
-            break;
-        case 3:
-            btnEditarInscripcion.doClick();
-            break;
-    }
+    java.awt.Component invoker = jPopupMenu1.getInvoker();
+
+if (invoker == tblJugadores) {
+    btnEditarJugador.doClick();
+    return;
+}
+
+if (invoker == tblEquipos) {
+    btnEditarEquipo.doClick();
+    return;
+}
+
+int pestana = jTabbedPane1.getSelectedIndex();
+switch (pestana) {
+    case 0:
+        btnEditarEquipo.doClick();
+        break;
+    case 1:
+        btnEditarTorneo.doClick();
+        break;
+    case 2:
+    case 3:
+        btnEditarInscripcion.doClick();
+}
 }
 private void borrarEnPestanaActual() {
-    int pestana = jTabbedPane1.getSelectedIndex();
-    switch (pestana) {
-        case 0:
-            btnQuitarEquipo.doClick();
-            break;
-        case 1:
-            btnQuitarTorneo.doClick();
-            break;
-        case 2:
-            btnQuitarInscripcion.doClick();
-            break;
-    }
+    java.awt.Component invoker = jPopupMenu1.getInvoker();
+
+if (invoker == tblJugadores) {
+    btnQuitarJugador.doClick();
+    return;
+}
+
+int pestana = jTabbedPane1.getSelectedIndex();
+switch (pestana) {
+    case 0:
+        btnQuitarEquipo.doClick();
+        break;
+    case 1:
+        btnQuitarTorneo.doClick();
+        break;
+    case 2:
+        btnQuitarInscripcion.doClick();
+        break;
+}
 }
     private void teNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teNuevoActionPerformed
         nuevoEnPestanaActual();
@@ -1284,6 +1355,14 @@ private void borrarEnPestanaActual() {
         // TODO add your handling code here:
     }//GEN-LAST:event_bscInscripcionesActionPerformed
 
+    private void itpopEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itpopEditarActionPerformed
+       editarEnPestanaActual();
+    }//GEN-LAST:event_itpopEditarActionPerformed
+
+    private void itpopQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itpopQuitarActionPerformed
+        borrarEnPestanaActual();
+    }//GEN-LAST:event_itpopQuitarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1308,6 +1387,39 @@ private void borrarEnPestanaActual() {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal().setVisible(true));
     }
+    private void clickDerecho(javax.swing.JTable tabla, javax.swing.JPopupMenu popup) {
+    tabla.addMouseListener(new java.awt.event.MouseAdapter() {
+        @Override
+        public void mousePressed(java.awt.event.MouseEvent e) {
+            pop(e);
+        }
+
+        @Override
+        public void mouseReleased(java.awt.event.MouseEvent e) {
+            pop(e);
+        }
+
+        private void pop(java.awt.event.MouseEvent e) {
+            if (javax.swing.SwingUtilities.isRightMouseButton(e)) {
+                int fila = tabla.rowAtPoint(e.getPoint());
+                if (fila >= 0 && fila < tabla.getRowCount()) {
+                    tabla.setRowSelectionInterval(fila, fila);
+                    tabla.requestFocusInWindow();
+                } else {
+                    tabla.clearSelection();
+                }
+            }
+
+            if (e.isPopupTrigger()) {
+                int fila = tabla.rowAtPoint(e.getPoint());
+                if (fila >= 0 && fila < tabla.getRowCount()) {
+                    tabla.setRowSelectionInterval(fila, fila);
+                    popup.show(e.getComponent(), e.getX(), e.getY());
+                }
+            }
+        }
+    });
+}
     
     private void buscadores() {
         HashMap<Integer, String> nombresJuegos = new HashMap<>();
@@ -1445,10 +1557,16 @@ private void borrarEnPestanaActual() {
 
             String texto = value == null ? "" : value.toString().trim();
             if ("1".equals(texto)) {
-                c.setBackground(new java.awt.Color(212, 237, 218));
+                c.setBackground(new java.awt.Color(242, 232, 195));
                 c.setForeground(java.awt.Color.BLACK);
             } else if ("sin posicion".equalsIgnoreCase(texto) || "offline".equalsIgnoreCase(texto)) {
                 c.setForeground(java.awt.Color.GRAY);
+            } else if ("2".equals(texto)) {
+                c.setBackground(new java.awt.Color(210, 215, 220));
+                c.setForeground(java.awt.Color.BLACK);
+            } else if ("3".equals(texto)) {
+                c.setBackground(new java.awt.Color(224, 196, 170));
+                c.setForeground(java.awt.Color.BLACK);
             }
         }
         return c;
@@ -1481,6 +1599,8 @@ private void borrarEnPestanaActual() {
     private javax.swing.JButton btnQuitarInscripcion;
     private javax.swing.JButton btnQuitarJugador;
     private javax.swing.JButton btnQuitarTorneo;
+    private javax.swing.JMenuItem itpopEditar;
+    private javax.swing.JMenuItem itpopQuitar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -1506,6 +1626,7 @@ private void borrarEnPestanaActual() {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
+    private javax.swing.JPopupMenu jPopupMenu1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
