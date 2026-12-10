@@ -25,6 +25,7 @@ import es.izquierdofp.tourneymanager.ui.DialogoTorneo;
 import java.util.List;
 import es.izquierdofp.tourneymanager.modelo.Inscripcion;
 import es.izquierdofp.tourneymanager.ui.DialogoInscripcion;
+import es.izquierdofp.tourneymanager.ui.DialogoCatalogos;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -1241,7 +1242,18 @@ private void borrarEnPestanaActual() {
     }//GEN-LAST:event_teEditarActionPerformed
 
     private void teCatalogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teCatalogosActionPerformed
-        // TODO add your handling code here:
+           DialogoCatalogos dialogo = new DialogoCatalogos(this, true);
+    dialogo.setLocationRelativeTo(this);
+    dialogo.setVisible(true);
+
+    cargarTorneos();
+
+    int fila = tblEquipos.getSelectedRow();
+
+    if (fila != -1) {
+        int idEquipo = (int) tblEquipos.getValueAt(fila, 0);
+        cargarJugadores(idEquipo);
+    }
     }//GEN-LAST:event_teCatalogosActionPerformed
 
     private void teClaroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teClaroActionPerformed
