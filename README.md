@@ -21,7 +21,7 @@
 # ![Captura de instalación](capturas/captura1.png)
 
 ![Aplicaciones instaladas](capturas/aplicaciones_Instaladas.png)
-## 2. Capturas de la aplicación
+
 
 ### Tema claro
 
@@ -87,8 +87,11 @@
 7. Abrir TourneyManager desde el menú Inicio.
 
 ![Menú Inicio](capturas/captura1.png)
-
+![Asistente de instalación](capturas/asistente_instalacion.png)
+![Instalación completada](capturas/instalacion_completada.png)
+![Aplicación instalada](capturas/aplicacion_instalada.png)
 ![Aplicaciones instaladas](capturas/aplicaciones_Instaladas.png)
+
 ### Ejecución mediante JAR
 
 1. Tener Java 21 instalado.
@@ -98,6 +101,7 @@
 ```bash
 java -jar TourneyManager-1.0.jar
 ```
+![Ejecución del JAR](capturas/ejecucion_jar.png)
 # 
 
 # \## 5. Uso rápido
@@ -146,9 +150,6 @@ Por último, hemos utilizado Inno Setup para crear el instalador de Windows, añ
 # \## 8. Estructura del paquete
 Esta es la estructura del paquete que hemos generado con jpackage.
 
-## 8. Estructura del paquete
-
-Esta es la estructura que hemos generado con jpackage.
 
 ```text
 TourneyManager/
