@@ -91,6 +91,7 @@ private int equipoId;
         lblJugador = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Jugador");
 
         jLabel1.setText("Nick");
 
