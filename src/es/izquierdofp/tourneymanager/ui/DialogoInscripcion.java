@@ -104,6 +104,7 @@ private void cargarTorneos() {
         lblInscripcion = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Inscripcion");
 
         jLabel1.setText("Equipo:");
 

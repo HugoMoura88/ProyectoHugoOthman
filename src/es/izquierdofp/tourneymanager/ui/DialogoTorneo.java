@@ -90,6 +90,7 @@ public class DialogoTorneo extends javax.swing.JDialog {
         lblTorneo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Torneo");
 
         jLabel1.setText("Nombre:");
 

@@ -1,3 +1,5 @@
+package es.izquierdofp.tourneymanager.ui;
+
 
 import es.izquierdofp.tourneymanager.datos.DatabaseManager;
 import es.izquierdofp.tourneymanager.datos.EquipoDAO;
@@ -198,8 +200,8 @@ private void cargarInscripciones() {
         jPopupMenu1.add(itpopQuitar);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("TourneyManager");
         setMinimumSize(new java.awt.Dimension(491, 505));
-        setPreferredSize(new java.awt.Dimension(868, 453));
 
         jTabbedPane1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jTabbedPane1.setPreferredSize(new java.awt.Dimension(868, 337));

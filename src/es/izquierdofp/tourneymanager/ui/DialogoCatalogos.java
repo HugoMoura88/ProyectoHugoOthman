@@ -82,6 +82,7 @@ private DefaultListModel<String> modeloLista = new DefaultListModel<>();
         botonCerrar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Catalogo");
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("\tGestión de catálogos");

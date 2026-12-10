@@ -82,6 +82,7 @@ public DialogoEquipo(java.awt.Frame parent, boolean modal, Equipo equipo) {
         FormListener formListener = new FormListener();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Equipo");
 
         jLabel1.setText("Nombre:");
 
