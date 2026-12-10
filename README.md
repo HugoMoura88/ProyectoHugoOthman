@@ -21,7 +21,7 @@
 # ![Captura de instalación](capturas/captura1.png)
 
 ![Aplicaciones instaladas](capturas/aplicaciones_Instaladas.png)
-## 2. Capturas de la aplicación
+
 
 ### Tema claro
 
@@ -150,9 +150,6 @@ Por último, hemos utilizado Inno Setup para crear el instalador de Windows, añ
 # \## 8. Estructura del paquete
 Esta es la estructura del paquete que hemos generado con jpackage.
 
-## 8. Estructura del paquete
-
-Esta es la estructura que hemos generado con jpackage.
 
 ```text
 TourneyManager/
