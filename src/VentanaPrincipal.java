@@ -227,6 +227,7 @@ private void cargarInscripciones() {
 
         jScrollPane2.setAutoscrolls(true);
 
+        tblEquipos.setAutoCreateRowSorter(true);
         tblEquipos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -329,6 +330,7 @@ private void cargarInscripciones() {
         jScrollPane4.setMinimumSize(new java.awt.Dimension(22, 102));
         jScrollPane4.setPreferredSize(new java.awt.Dimension(256, 100));
 
+        tblJugadores.setAutoCreateRowSorter(true);
         tblJugadores.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -430,6 +432,7 @@ private void cargarInscripciones() {
 
         jScrollPane3.setPreferredSize(new java.awt.Dimension(200, 50));
 
+        tblTorneos.setAutoCreateRowSorter(true);
         tblTorneos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -543,6 +546,7 @@ private void cargarInscripciones() {
 
         jScrollPane1.setPreferredSize(new java.awt.Dimension(456, 300));
 
+        tblInscripciones.setAutoCreateRowSorter(true);
         tblInscripciones.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
