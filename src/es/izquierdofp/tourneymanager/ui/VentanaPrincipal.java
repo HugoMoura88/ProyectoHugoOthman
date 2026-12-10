@@ -13,22 +13,16 @@ import es.izquierdofp.tourneymanager.modelo.Equipo;
 import es.izquierdofp.tourneymanager.modelo.Juego;
 import es.izquierdofp.tourneymanager.modelo.Rol;
 import es.izquierdofp.tourneymanager.modelo.Torneo;
-import es.izquierdofp.tourneymanager.ui.TorneoATableModel;
-import es.izquierdofp.tourneymanager.ui.EquiposATableModel;
-import es.izquierdofp.tourneymanager.ui.JugadoresATableModel;
-import es.izquierdofp.tourneymanager.ui.InscripcionesATableModel;
 import java.util.ArrayList;
 import java.util.HashMap;
-import es.izquierdofp.tourneymanager.ui.DialogoJugador;
 import javax.swing.JOptionPane;
 import es.izquierdofp.tourneymanager.modelo.Jugador;
-import es.izquierdofp.tourneymanager.ui.DialogoEquipo;
-import es.izquierdofp.tourneymanager.ui.DialogoTorneo;
-import java.util.List;
 import es.izquierdofp.tourneymanager.modelo.Inscripcion;
-import es.izquierdofp.tourneymanager.ui.DialogoAcercaDe;
-import es.izquierdofp.tourneymanager.ui.DialogoInscripcion;
-import es.izquierdofp.tourneymanager.ui.DialogoCatalogos;
+import java.io.File;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -822,69 +816,40 @@ private void cargarInscripciones() {
             }
         }
     }// </editor-fold>//GEN-END:initComponents
+     
     
     private void exportarCSV() {
-    javax.swing.JTable tabla = getTablaPestanaActual();
-    if (tabla == null) {
-        return;
-    }
-
-    javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-    chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Archivos CSV (*.csv)", "csv"));
-
-    if (chooser.showSaveDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-        java.io.File archivo = chooser.getSelectedFile();
-        if (!archivo.getName().toLowerCase().endsWith(".csv")) {
-            archivo = new java.io.File(archivo.getAbsolutePath() + ".csv");
-        }
-
-        final java.io.File ficheroFinal = archivo;
-        final javax.swing.table.TableModel modelo = tabla.getModel();
-
-        new javax.swing.SwingWorker<Void, Void>() {
-            @Override
-            protected Void doInBackground() throws Exception {
-                try (java.io.PrintWriter pw = new java.io.PrintWriter(ficheroFinal, "UTF-8")) {
-                    for (int c = 0; c < modelo.getColumnCount(); c++) {
-                        pw.print(modelo.getColumnName(c));
-                        if (c < modelo.getColumnCount() - 1) {
-                            pw.print(";");
-                        }
-                    }
-                    pw.println();
-
-                    for (int f = 0; f < modelo.getRowCount(); f++) {
-                        for (int c = 0; c < modelo.getColumnCount(); c++) {
-                            Object valor = modelo.getValueAt(f, c);
-                            String texto = (valor == null) ? "" : valor.toString().replace(";", ",");
-                            pw.print(texto);
-                            if (c < modelo.getColumnCount() - 1) {
-                                pw.print(";");
-                            }
-                        }
-                        pw.println();
-                    }
-                }
-                return null;
-            }
-
-            @Override
-            protected void done() {
-                try {
-                    get();
-                    javax.swing.JOptionPane.showMessageDialog(
-                            VentanaPrincipal.this,
-                            "Archivo CSV guardado correctamente."
-                    );
-                } catch (Exception ex) {
-                    javax.swing.JOptionPane.showMessageDialog(
-                            VentanaPrincipal.this,
-                            "Error al exportar el CSV: " + ex.getMessage()
-                    );
-                }
-            }
-        }.execute();
-    }
+        JTable tabla = getTablaPestanaActual();
+         JFileChooser fc = new JFileChooser();
+         fc.setDialogTitle("Exportar a CSV");
+         fc.setFileFilter(new FileNameExtensionFilter("Archivos CSV (*.csv)","csv"));
+         if (fc.showSaveDialog(this)!=JFileChooser.APPROVE_OPTION) {
+             return;
+         }
+         File archivo = fc.getSelectedFile();
+         if (!archivo.getName().toLowerCase().endsWith(".csv")) {
+             archivo = new File(archivo.getParentFile(), archivo.getName() + ".csv");
+         }
+         try (PrintWriter pw = new PrintWriter(archivo,StandardCharsets.UTF_8)){
+             for (int i = 0; i < tabla.getColumnCount(); i++) {
+                 if (i>0)pw.print(";");
+                 pw.print(tabla.getColumn(i));
+             }
+             pw.println();
+             for (int i = 0; i < tabla.getRowCount(); i++) {
+                 for (int j = 0; j < tabla.getColumnCount(); j++) {
+                     if(j>0)pw.print(";");
+                     Object valor = tabla.getValueAt(i, j);
+                     pw.print(valor== null ? "": valor.toString().replace(";", ","));
+                 }
+                 
+                 pw.println();
+             }
+             JOptionPane.showMessageDialog(this, "Exportado en " + archivo.getName());
+         } catch (Exception e) {
+              JOptionPane.showMessageDialog(this, "Error al exportar: " + e.getMessage(),
+                     "Error", JOptionPane.ERROR_MESSAGE);
+         }
 }
 
 private javax.swing.JTable getTablaPestanaActual() {
