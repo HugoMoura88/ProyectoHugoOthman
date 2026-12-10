@@ -209,6 +209,22 @@ public DialogoEquipo(java.awt.Frame parent, boolean modal, Equipo equipo) {
 
     private void botonImagenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonImagenActionPerformed
         
+        JFileChooser elegir=new JFileChooser();
+        FileNameExtensionFilter tipo=new FileNameExtensionFilter("Imagenes","jpg", "jpeg", "png" );
+              
+        elegir.setFileFilter(tipo);
+                elegir.setAcceptAllFileFilterUsed(false);
+                int resultado=elegir.showOpenDialog(this);
+               if (resultado==JFileChooser.APPROVE_OPTION) {
+              File fichero=elegir.getSelectedFile();
+              rutaLogo=fichero.getAbsolutePath();
+              ImageIcon icono=new ImageIcon(rutaLogo);
+              Image imagen=icono.getImage().getScaledInstance(
+                      logo.getWidth(), 
+                      logo.getHeight(),
+                      Image.SCALE_SMOOTH);
+              logo.setText("");
+              logo.setIcon(new ImageIcon(imagen));
         }
     }//GEN-LAST:event_botonImagenActionPerformed
 
@@ -222,6 +238,23 @@ public DialogoEquipo(java.awt.Frame parent, boolean modal, Equipo equipo) {
         return;
     }
 
+    Equipo equipo = new Equipo();
+    equipo.setNombre(nombre);
+    equipo.setCiudad(ciudad);
+    equipo.setFundacion(fundacion);
+    equipo.setLogo(rutaLogo);
+
+    EquipoDAO guardarEquipo = new EquipoDAO();
+
+    if (equipoActual == null) {
+
+        int resultado = guardarEquipo.insertar(equipo);
+
+        if (resultado == -1) {
+            JOptionPane.showMessageDialog(this, "Error");
+        } else {
+            JOptionPane.showMessageDialog(this, "Equipo guardado");
+            dispose();
         }
 
     } else {
@@ -246,7 +279,35 @@ public DialogoEquipo(java.awt.Frame parent, boolean modal, Equipo equipo) {
     /**
      * @param args the command line arguments
      */
-    publi
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the dialog */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                DialogoEquipo dialog = new DialogoEquipo(new javax.swing.JFrame(), true);
+                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
+                    @Override
+                    public void windowClosing(java.awt.event.WindowEvent e) {
+                        System.exit(0);
+                    }
+                });
                 dialog.setVisible(true);
             }
         });

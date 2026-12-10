@@ -215,10 +215,59 @@ private void cargarTorneos() {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
     private void botonGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonGuardarActionPerformed
-         Equipo equipo = (Equipo) comboEquipo
+         Equipo equipo = (Equipo) comboEquipo.getSelectedItem();
+    Torneo torneo = (Torneo) comboTorneo.getSelectedItem();
+
+    Integer posicion = null;
+
+    if (!boxSinJugar.isSelected()) {
+        posicion = (Integer) spinnerPosicion.getValue();
+    }
+
+    if (equipo == null || torneo == null) {
+        JOptionPane.showMessageDialog(this, "Selecciona un equipo y un torneo");
+        return;
+    }
 
     if (posicion != null && posicion < 1) {
+        JOptionPane.showMessageDialog(this, "Posicion incorrecta");
+        return;
+    }
+
+    Inscripcion inscripcion = new Inscripcion();
+
+    inscripcion.setEquipoId(equipo.getId());
+    inscripcion.setTorneoId(torneo.getId());
+    inscripcion.setPosicion(posicion);
+
+    InscripcionDAO guardarInscripcion = new InscripcionDAO();
+
+    if (inscripcionActual == null) {
+
+        int resultado = guardarInscripcion.insertar(inscripcion);
+
+        if (resultado == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Error: equipo ya inscrito, torneo completo o posicion ocupada");
+        } else {
+            JOptionPane.showMessageDialog(this, "Inscripcion guardada");
+            dispose();
+        }
+
+    } else {
+
+        inscripcion.setId(inscripcionActual.getId());
+
+        boolean resultado = guardarInscripcion.actualizar(inscripcion);
+
+        if (resultado == true) {
+            JOptionPane.showMessageDialog(this, "Inscripcion actualizada");
+            dispose();
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Error: equipo ya inscrito, torneo completo o posicion ocupada");
         }
     }
     }//GEN-LAST:event_botonGuardarActionPerformed
@@ -237,8 +286,10 @@ private void cargarTorneos() {
 
     private void boxSinJugarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boxSinJugarActionPerformed
         if (boxSinJugar.isSelected()) {
-
-       }
+        spinnerPosicion.setEnabled(false);
+    } else {
+        spinnerPosicion.setEnabled(true);
+    }
     }//GEN-LAST:event_boxSinJugarActionPerformed
 
     /**
@@ -273,7 +324,16 @@ private void cargarTorneos() {
             public void run() {
                 DialogoInscripcion dialog = new DialogoInscripcion(new javax.swing.JFrame(), true);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
-        
+                    @Override
+                    public void windowClosing(java.awt.event.WindowEvent e) {
+                        System.exit(0);
+                    }
+                });
+                dialog.setVisible(true);
+            }
+        });
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botonCancelar;
     private javax.swing.JButton botonGuardar;
