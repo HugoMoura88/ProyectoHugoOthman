@@ -1,4 +1,4 @@
-package es.izquierdofp.tourneymanager.ui;
+package es.izquierdofp.tourneymanager.vista;
 
 
 import es.izquierdofp.tourneymanager.datos.DatabaseManager;
@@ -833,7 +833,7 @@ private void cargarInscripciones() {
          try (PrintWriter pw = new PrintWriter(archivo,StandardCharsets.UTF_8)){
              for (int i = 0; i < tabla.getColumnCount(); i++) {
                  if (i>0)pw.print(";");
-                 pw.print(tabla.getColumn(i));
+                 pw.print(tabla.getColumnName(i));
              }
              pw.println();
              for (int i = 0; i < tabla.getRowCount(); i++) {

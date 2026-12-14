@@ -2,9 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package es.izquierdofp.tourneymanager.ui;
+package es.izquierdofp.tourneymanager.vista;
 
 import es.izquierdofp.tourneymanager.modelo.Equipo;
+import es.izquierdofp.tourneymanager.modelo.Jugador;
 import es.izquierdofp.tourneymanager.modelo.Torneo;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,15 +17,20 @@ import javax.swing.table.AbstractTableModel;
  *
  * @author 2DAM
  */
-public class TorneoATableModel extends AbstractTableModel {
-        private String[] Columnas = {"ID","Nombre", "Juego", "Fecha", "Premio", "Online"};
-        private List<Torneo> datos = new ArrayList<>();
-        private Map<Integer, String> nombresJuegos = new HashMap<>();
-        public void setDatos(List<Torneo> datos, Map<Integer, String> nombresJuegos) {
+
+public class JugadoresATableModel extends AbstractTableModel {
+    
+        private String[] Columnas = {"Nick", "Nombre", "Rol", "Edad"};
+        private List<Jugador> datos = new ArrayList<>();
+        private Map<Integer, String> nombresRol = new HashMap<>();
+        public void setDatos(List<Jugador> datos, Map<Integer, String> nombresRol) {
         this.datos = datos;
-        this.nombresJuegos = nombresJuegos;
+        this.nombresRol = nombresRol;
         fireTableDataChanged();
         }
+        public Jugador getJugador(int fila) {
+    return datos.get(fila);
+}
     @Override
     public int getRowCount() {
         return datos.size();
@@ -40,20 +46,12 @@ public class TorneoATableModel extends AbstractTableModel {
    
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        Torneo t = datos.get(rowIndex);
-        String tex = "";
-        if (t.isOnline()){
-            tex="Online";
-        } else {
-            tex="Offline";
-        }
+        Jugador j = datos.get(rowIndex);
         return switch (columnIndex) {
-            case 0 -> t.getId();
-            case 1 -> t.getNombre();
-            case 2 -> nombresJuegos.getOrDefault(t.getJuegoId(), " - ");
-            case 3 -> t.getFecha();
-            case 4 -> t.getPremio();
-            case 5 -> tex;
+            case 0 -> j.getNick();
+            case 1 -> j.getNombre();
+            case 2 -> nombresRol.getOrDefault(j.getRolId(), " - ");
+            case 3 -> j.getEdad();
             default -> null;
         };
     }

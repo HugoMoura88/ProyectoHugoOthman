@@ -1,4 +1,4 @@
-package es.izquierdofp.tourneymanager.ui;
+package es.izquierdofp.tourneymanager.vista;
 
 
 import es.izquierdofp.tourneymanager.datos.EquipoDAO;

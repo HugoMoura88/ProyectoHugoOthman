@@ -1,7 +1,7 @@
 package es.izquierdofp.tourneymanager;
 
 import es.izquierdofp.tourneymanager.datos.DatabaseManager;
-import es.izquierdofp.tourneymanager.ui.VentanaPrincipal;
+import es.izquierdofp.tourneymanager.vista.VentanaPrincipal;
 
 public class Main {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());

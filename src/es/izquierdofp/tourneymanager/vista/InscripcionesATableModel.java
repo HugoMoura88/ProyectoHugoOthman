@@ -2,10 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package es.izquierdofp.tourneymanager.ui;
+package es.izquierdofp.tourneymanager.vista;
 
 import es.izquierdofp.tourneymanager.modelo.Equipo;
 import es.izquierdofp.tourneymanager.modelo.Jugador;
+import es.izquierdofp.tourneymanager.modelo.Inscripcion;
 import es.izquierdofp.tourneymanager.modelo.Torneo;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,19 +19,17 @@ import javax.swing.table.AbstractTableModel;
  * @author 2DAM
  */
 
-public class JugadoresATableModel extends AbstractTableModel {
-    
-        private String[] Columnas = {"Nick", "Nombre", "Rol", "Edad"};
-        private List<Jugador> datos = new ArrayList<>();
-        private Map<Integer, String> nombresRol = new HashMap<>();
-        public void setDatos(List<Jugador> datos, Map<Integer, String> nombresRol) {
+public class InscripcionesATableModel extends AbstractTableModel {
+        private String[] Columnas = {"ID","Equipo", "Torneo", "Posición"};
+        private List<Inscripcion> datos = new ArrayList<>();
+        private Map<Integer, String> nombresEquipos = new HashMap<>();
+        private Map<Integer, String> nombresTorneos = new HashMap<>();
+        public void setDatos(List<Inscripcion> datos, Map<Integer, String> nombresEquipos,Map<Integer, String> nombresTorneos) {
         this.datos = datos;
-        this.nombresRol = nombresRol;
+        this.nombresEquipos = nombresEquipos;
+        this.nombresTorneos = nombresTorneos;
         fireTableDataChanged();
         }
-        public Jugador getJugador(int fila) {
-    return datos.get(fila);
-}
     @Override
     public int getRowCount() {
         return datos.size();
@@ -46,12 +45,16 @@ public class JugadoresATableModel extends AbstractTableModel {
    
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        Jugador j = datos.get(rowIndex);
+        Inscripcion i = datos.get(rowIndex);
+        String tex = i.getPosicion()+"";
+        if (i.getPosicion()==null){
+            tex = "Sin posicion";
+        }
         return switch (columnIndex) {
-            case 0 -> j.getNick();
-            case 1 -> j.getNombre();
-            case 2 -> nombresRol.getOrDefault(j.getRolId(), " - ");
-            case 3 -> j.getEdad();
+            case 0 -> i.getId();
+            case 1 -> nombresEquipos.getOrDefault(i.getEquipoId(), " - ");
+            case 2 -> nombresTorneos.getOrDefault(i.getTorneoId(), " - ");
+            case 3 -> tex;
             default -> null;
         };
     }
